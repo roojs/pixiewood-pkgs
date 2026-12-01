@@ -1,7 +1,7 @@
 diff --git a/meson.build b/meson.build
 --- a/meson.build
 +++ b/meson.build
-@@ -286,7 +286,7 @@ harfbuzz_gobj_dep = dependency('harfbuzz-gobject',
+@@ -286,12 +286,16 @@ harfbuzz_gobj_dep = dependency('harfbuzz-gobject',
  
  pango_deps += [ harfbuzz_dep, harfbuzz_gobj_dep]
  
@@ -10,7 +10,16 @@ diff --git a/meson.build b/meson.build
    fontconfig_dep = dependency('fontconfig', version: fontconfig_req_version, required: true)
  
    pango_deps += fontconfig_dep
-@@ -382,7 +382,7 @@ if get_option('documentation')
+   pango_conf.set('HAVE_FONTCONFIG', 1)
++  if host_system == 'android'
++    freetype_dep = dependency('freetype2', required: true)
++    pango_deps += freetype_dep
++  endif
+ else
+   fontconfig_dep = disabler()
+ endif
+ 
+@@ -382,7 +386,7 @@ if get_option('documentation')
    subdir('docs')
  endif
  
@@ -22,7 +31,7 @@ diff --git a/meson.build b/meson.build
 diff --git a/pango/meson.build b/pango/meson.build
 --- a/pango/meson.build
 +++ b/pango/meson.build
-@@ -155,7 +155,7 @@ if cairo_dep.found()
+@@ -126,7 +126,7 @@ if host_system == 'darwin'
    ]
  endif
  
