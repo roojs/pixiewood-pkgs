@@ -5,8 +5,9 @@ revision = 1.90
 depth = 1
 
 [provide]
+# Pango 2.x (1.90+) is a single shared library; legacy names alias libpango_dep.
 pango = libpango_dep
-pangoft2 = libpangoft2_dep
-pangoxft = libpangoxft_dep
-pangowin32 = libpangowin32_dep
-pangocairo = libpangocairo_dep
+pangoft2 = libpango_dep
+pangoxft = libpango_dep
+pangowin32 = libpango_dep
+pangocairo = libpango_dep
