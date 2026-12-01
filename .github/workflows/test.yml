@@ -24,6 +24,9 @@ jobs:
       - name: Check the one-package proof plan
         run: bash tests/test-prove-package.sh
 
+      - name: libxml2 output overflow regression
+        run: bash tests/test-libxml2-output-overflow.sh
+
       - name: Check pin, cache, and checkout reuse
         run: |
           bash tests/test-obtain-package.sh
