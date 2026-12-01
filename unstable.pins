@@ -6,8 +6,8 @@
       "name": "fontconfig",
       "track": "main",
       "resolved": "9564f0d1d00c46dc32bbbe4abcd6d71200786173",
-      "inputs": "f6983cc59bccee8e91c0b404267388e1f1ba24e5ce4a3ccf66c43f8a2f572045",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/fontconfig-arm-v31-snapshot.pixie"
+      "inputs": "a2f8ba904b5e93fc062c0cf3eb3e5c61e577a715da302f01bc3ec27bcc988edb",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/fontconfig-arm-v31-unstable.pixie"
     },
     {
       "abi": "x86_64",
