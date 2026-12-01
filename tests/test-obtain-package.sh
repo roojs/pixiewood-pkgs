@@ -67,10 +67,20 @@ decision="$("$ROOT/scripts/obtain-package.sh" --name demo --abi arm64-v8a --gtk 
 [ "$decision" = build ]
 
 # glib 2.90.1 is published, but the wrap can move ahead on its version line.
+# A matching track still rebuilds when the recipe changed since release.pins was committed.
 glib_track="$(sed -n 's/^revision[[:space:]]*=[[:space:]]*//p' "$ROOT/packages/glib/glib.wrap" | head -n1 | tr -d '[:space:]')"
 glib_pin="$(jq -r '.packages[] | select(.abi=="arm64-v8a" and .name=="glib") | .track' "$ROOT/release.pins")"
-glib="$("$ROOT/scripts/obtain-package.sh" --name glib --abi arm64-v8a --gtk gnome --inputs other-inputs)"
-if [ "$glib_track" = "$glib_pin" ]; then
+glib_recipe_current=0
+glib_recipe_paths=()
+while IFS= read -r path; do
+  [ -n "$path" ] || continue
+  glib_recipe_paths+=("$path")
+done < <(obtain_recipe_paths glib)
+if git -C "$ROOT" diff --quiet "$pins_commit" HEAD -- "${glib_recipe_paths[@]}"; then
+  glib_recipe_current=1
+fi
+glib="$("$ROOT/scripts/obtain-package.sh" --name glib --abi arm64-v8a --gtk gnome --inputs other-inputs 2>/dev/null)"
+if [ "$glib_track" = "$glib_pin" ] && [ "$glib_recipe_current" -eq 1 ]; then
   [ "$glib" = "pin"$'\t'"$(jq -r '.packages[] | select(.abi=="arm64-v8a" and .name=="glib") | .url' "$ROOT/release.pins")" ]
 else
   [ "$glib" = build ]

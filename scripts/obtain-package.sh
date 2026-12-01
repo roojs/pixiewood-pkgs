@@ -16,15 +16,18 @@ source "$ROOT/scripts/upstream-index.sh"
 
 obtain_pin_fields() {
   local file=$1 abi=$2 label=$3 name=$4
-  local got_abi got_gtk got_name track resolved inputs url
+  local got_abi got_gtk got_name track resolved inputs url line
+  local -a rows=()
   [ -f "$file" ] || return 1
-  while IFS=$'\t' read -r got_abi got_gtk got_name track resolved inputs url _; do
-    [ -n "${got_abi:-}" ] || continue
+  mapfile -t rows < <(pins_rows "$file")
+  for line in "${rows[@]}"; do
+    [ -n "$line" ] || continue
+    IFS=$'\t' read -r got_abi got_gtk got_name track resolved inputs url _ <<< "$line"
     if [ "$got_abi" = "$abi" ] && [ "$got_gtk" = "$label" ] && [ "$got_name" = "$name" ] && [ -n "$url" ]; then
       printf '%s\t%s\t%s\t%s\n' "$track" "$resolved" "$inputs" "$url"
       return 0
     fi
-  done < <(pins_rows "$file")
+  done
   return 1
 }
 
