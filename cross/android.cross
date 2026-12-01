@@ -48,6 +48,15 @@ readline = 'disabled'
 tests = false
 docs = false
 
+[freetype:project options]
+png = 'disabled'
+bzip2 = 'disabled'
+brotli = 'disabled'
+harfbuzz = 'disabled'
+
+[libpng:project options]
+tests = 'disabled'
+
 [pixman:project options]
 tests = 'disabled'
 demos = 'disabled'

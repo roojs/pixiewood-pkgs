@@ -3,11 +3,13 @@ libxml2
 sqlite3
 nghttp2
 libpsl
+freetype
 fontconfig
 glib
 gee
 json-glib
 fribidi
+libpng
 pixman
 cairo
 harfbuzz
