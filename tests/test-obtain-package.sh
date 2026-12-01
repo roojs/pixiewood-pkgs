@@ -93,10 +93,10 @@ else
   [ "$glib" = build ]
 fi
 
-# A different release version is not that published file.
+# A pin row whose inputs do not match this resolve is not that published file.
 jq -n '{packages: [{abi:"arm64-v8a", repo:"https://gitlab.gnome.org/GNOME/gtk.git", name:"openssl", track:"openssl-3.0.8.tar.gz", resolved:"hash-o", inputs:"inputs-o", url:"https://example.invalid/openssl-3.0.8.pixie"}]}' > "$tmp/old-openssl.pins"
 decision="$("$ROOT/scripts/obtain-package.sh" --name openssl --abi arm64-v8a --gtk gnome --pins "$tmp/old-openssl.pins" --inputs other)"
-[ "$decision" = "pin"$'\t'"https://example.invalid/openssl-3.0.8.pixie" ]
+[ "$decision" = build ]
 
 # A newer version that already failed this recipe uses the published file.
 pango_track="$(sed -n 's/^revision[[:space:]]*=[[:space:]]*//p' "$ROOT/packages/pango/pango.wrap" | head -n1 | tr -d '[:space:]')"

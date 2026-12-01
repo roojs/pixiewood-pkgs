@@ -123,8 +123,12 @@ obtain_decide() {
     pin_commit="$(obtain_pin_commit "$pins")"
     if [ "$cur_label" != snapshot ] && [ "$pin_label" = "$cur_label" ]; then
       if [ -z "$pin_commit" ]; then
-        printf 'pin\t%s\n' "$pin_url"
-        return 0
+        if [ -n "$current_inputs" ] && [ "$pin_inputs" != "$current_inputs" ]; then
+          :
+        else
+          printf 'pin\t%s\n' "$pin_url"
+          return 0
+        fi
       fi
       if [ -n "$current_inputs" ] && [ "$pin_inputs" != "$current_inputs" ]; then
         :
