@@ -231,6 +231,7 @@ if [ "$build_gtk" -eq 1 ]; then
     url="$(field "$pin" url)"
     rev="$(field "$pin" revision)"
     ensure_git_checkout "$WORK/subprojects/$dir" "$url" "$rev"
+    apply_wrap_diff "$pin" "$WORK/subprojects/$dir"
     nested="$WORK/subprojects/gtk/subprojects/$dir"
     if [ ! -e "$nested" ]; then
       ln -s "../../$dir" "$nested"

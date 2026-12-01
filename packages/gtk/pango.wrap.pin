@@ -7,6 +7,7 @@ push-url = ssh://git@ssh.gitlab.gnome.org:GNOME/pango.git
 # top-level wrap next to that package.
 revision = 1.90
 depth = 1
+diff_files = pango/android-no-backtrace.patch
 
 [provide]
 # Pango 2.x (1.90+) is a single shared library; legacy names alias libpango_dep.
