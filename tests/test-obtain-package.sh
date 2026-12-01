@@ -79,10 +79,17 @@ done < <(obtain_recipe_paths glib)
 if git -C "$ROOT" diff --quiet "$pins_commit" HEAD -- "${glib_recipe_paths[@]}"; then
   glib_recipe_current=1
 fi
-glib="$("$ROOT/scripts/obtain-package.sh" --name glib --abi arm64-v8a --gtk gnome --inputs other-inputs 2>/dev/null)"
+glib_url="$(jq -r '.packages[] | select(.abi=="arm64-v8a" and .name=="glib") | .url' "$ROOT/release.pins")"
+glib_inputs="$(jq -r '.packages[] | select(.abi=="arm64-v8a" and .name=="glib") | .inputs' "$ROOT/release.pins")"
 if [ "$glib_track" = "$glib_pin" ] && [ "$glib_recipe_current" -eq 1 ]; then
-  [ "$glib" = "pin"$'\t'"$(jq -r '.packages[] | select(.abi=="arm64-v8a" and .name=="glib") | .url' "$ROOT/release.pins")" ]
+  glib="$("$ROOT/scripts/obtain-package.sh" --name glib --abi arm64-v8a --gtk gnome 2>/dev/null)"
+  [ "$glib" = "pin"$'\t'"$glib_url" ]
+  glib="$("$ROOT/scripts/obtain-package.sh" --name glib --abi arm64-v8a --gtk gnome --inputs "$glib_inputs" 2>/dev/null)"
+  [ "$glib" = "pin"$'\t'"$glib_url" ]
+  glib="$("$ROOT/scripts/obtain-package.sh" --name glib --abi arm64-v8a --gtk gnome --inputs other-inputs 2>/dev/null)"
+  [ "$glib" = build ]
 else
+  glib="$("$ROOT/scripts/obtain-package.sh" --name glib --abi arm64-v8a --gtk gnome 2>/dev/null)"
   [ "$glib" = build ]
 fi
 
