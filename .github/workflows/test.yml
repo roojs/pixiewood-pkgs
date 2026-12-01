@@ -24,6 +24,13 @@ jobs:
       - name: Check the one-package proof plan
         run: bash tests/test-prove-package.sh
 
+      - name: Host tools for libxml2 regression
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential meson ninja-build pkg-config \
+            liblzma-dev zlib1g-dev
+
       - name: libxml2 output overflow regression
         run: bash tests/test-libxml2-output-overflow.sh
 
