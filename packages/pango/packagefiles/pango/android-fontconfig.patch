@@ -1,0 +1,33 @@
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -286,7 +286,7 @@ harfbuzz_gobj_dep = dependency('harfbuzz-gobject',
+ 
+ pango_deps += [ harfbuzz_dep, harfbuzz_gobj_dep]
+ 
+-if host_system == 'linux'
++if host_system == 'linux' or host_system == 'android'
+   fontconfig_dep = dependency('fontconfig', version: fontconfig_req_version, required: true)
+ 
+   pango_deps += fontconfig_dep
+@@ -382,7 +382,7 @@ if get_option('documentation')
+   subdir('docs')
+ endif
+ 
+-summary('Fontconfig support', host_system == 'linux', section: 'Features')
++summary('Fontconfig support', fontconfig_dep.found(), section: 'Features')
+ summary('CoreText support', host_system == 'darwin', section: 'Features')
+ summary('DirectWrite support', host_system == 'windows', section: 'Features')
+ summary('Cairo support', cairo_dep.found(), section: 'Features')
+diff --git a/pango/meson.build b/pango/meson.build
+--- a/pango/meson.build
++++ b/pango/meson.build
+@@ -155,7 +155,7 @@ if cairo_dep.found()
+   ]
+ endif
+ 
+-if host_system == 'linux'
++if host_system == 'linux' or host_system == 'android'
+   pango_headers += [
+     'pangofc-fontmap.h',
+   ]

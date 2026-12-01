@@ -3,6 +3,7 @@
 # GTK comes from the one line in packages/gtk/targets.
 set -euo pipefail
 
+# Prove/build rule: only --only PACKAGE may compile from source; its deps are Pixie sysroot tarballs.
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=gtk-target.sh
 source "$ROOT/scripts/gtk-target.sh"
@@ -207,9 +208,14 @@ apply_wrap_diff() {
   IFS=',' read -ra parts <<< "$files"
   for file in "${parts[@]}"; do
     [ -n "$file" ] || continue
+    local pkg=""
     patchfile="$WORK/subprojects/packagefiles/$file"
     if [ ! -f "$patchfile" ]; then
-      echo "Wrap patch missing: $patchfile" >&2
+      pkg="${file%%/*}"
+      patchfile="$ROOT/packages/$pkg/packagefiles/$file"
+    fi
+    if [ ! -f "$patchfile" ]; then
+      echo "Wrap patch missing: $file (work and packages/${pkg}/packagefiles)" >&2
       return 1
     fi
     echo "Applying $file"

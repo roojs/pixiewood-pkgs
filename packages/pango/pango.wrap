@@ -4,7 +4,7 @@ url = https://gitlab.gnome.org/GNOME/pango.git
 revision = 1.90
 depth = 1
 # Bionic is __linux__ but has no execinfo backtrace(3).
-diff_files = pango/android-no-backtrace.patch
+diff_files = pango/android-no-backtrace.patch,pango/android-fontconfig.patch
 
 [provide]
 # Pango 2.x (1.90+) is a single shared library; legacy names alias libpango_dep.

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# A nested Meson wrap is removed when the dependency sysroot already has that
-# package, so the build links the package instead of compiling it again.
+# Dependencies come from the Pixie deps sysroot only—not from Meson subproject builds.
+# Nested wraps are removed when the sysroot already has that package's .pc.
 set -euo pipefail
 
 wrap_dependency_names() {
