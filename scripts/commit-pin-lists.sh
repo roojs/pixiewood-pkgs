@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit release.pins, snapshot.pins, and failures.tsv after a publish run.
+# Commit release.pins, unstable.pins, and failures.tsv after a publish run.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -15,7 +15,7 @@ git config user.email "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.no
 
 shopt -s nullglob
 changed=0
-for file in failures.tsv release.pins snapshot.pins; do
+for file in failures.tsv release.pins unstable.pins; do
   if [ -f "$file" ] && [ -n "$(git status --porcelain -- "$file")" ]; then
     git add -- "$file"
     changed=1

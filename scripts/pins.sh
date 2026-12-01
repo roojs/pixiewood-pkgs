@@ -1,4 +1,4 @@
-# Read and write release.pins and snapshot.pins as JSON.
+# Read and write release.pins and unstable.pins as JSON.
 # Source this file; do not execute it.
 # The pin field repo is the full git URL. packages/gtk/targets still uses a short name.
 

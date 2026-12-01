@@ -60,7 +60,7 @@ fi
   --file "$tmp/pins" \
   --no-upload > "$tmp/gtk.out"
 grep -q 'Published gtk 1.261108' "$tmp/gtk.out"
-jq -e '.packages[] | select(.name == "gtk" and (.url | endswith("gtk-arm-v31-snapshot.pixie")))' "$tmp/pins" >/dev/null
+jq -e '.packages[] | select(.name == "gtk" and (.url | endswith("gtk-arm-v31-unstable.pixie")))' "$tmp/pins" >/dev/null
 jq -e '.packages[] | select(.name == "glib" and .track == "gtrack")' "$tmp/pins" >/dev/null
 
 if "$ROOT/scripts/publish-package.sh" \
@@ -80,13 +80,10 @@ fi
 
 grep -q 'publish-package.sh' "$ROOT/scripts/prove-package.sh"
 grep -q 'PROVE_PUBLISH' "$ROOT/scripts/prove-package.sh"
-grep -q 'PROVE_PUBLISH' "$ROOT/.github/workflows/prove-package.yml"
-grep -q 'contents: write' "$ROOT/.github/workflows/prove-package.yml"
-grep -q 'publish-package.sh' "$ROOT/.github/workflows/monitor-upstreams.yml"
-if grep -q 'Commit the package list before the build' "$ROOT/.github/workflows/monitor-upstreams.yml"; then
-  echo "monitor still writes pins before a package is uploaded" >&2
-  exit 1
-fi
+grep -q 'PROVE_PUBLISH' "$ROOT/.github/workflows/stable-release.yml"
+grep -q 'contents: write' "$ROOT/.github/workflows/stable-release.yml"
+grep -q 'PROVE_PUBLISH' "$ROOT/.github/workflows/unstable-release.yml"
+[ ! -f "$ROOT/.github/workflows/monitor-upstreams.yml" ]
 
 hdr="$tmp/headers"
 mkdir -p "$hdr/generated" "$hdr/upstream" "$hdr/dest"
@@ -105,21 +102,21 @@ grep -qx CONF "$hdr/dest/opensslconf.h"
 [ "$(package_track_label sqlite-amalgamation-3530200.zip)" = 3530200 ]
 [ "$(package_track_label 2.90.0)" = 2.90.0 ]
 [ "$(package_track_label v1.0.16)" = 1.0.16 ]
-[ "$(package_track_label main)" = snapshot ]
-[ "$(package_track_label HEAD)" = snapshot ]
-[ "$(package_track_label ae709f962a51f9108a1e6381bcfbd05bbaecc840)" = snapshot ]
-[ "$(package_track_label android-ime)" = snapshot ]
+[ "$(package_track_label main)" = unstable ]
+[ "$(package_track_label HEAD)" = unstable ]
+[ "$(package_track_label ae709f962a51f9108a1e6381bcfbd05bbaecc840)" = unstable ]
+[ "$(package_track_label android-ime)" = unstable ]
 [ "$(package_abi_label arm64-v8a)" = arm ]
 [ "$(package_abi_label x86_64)" = x86 ]
 [ "$(package_asset_name openssl arm64-v8a 3.0.8)" = openssl-arm-v31-3.0.8.pixie ]
 [ "$(package_asset_name openssl x86_64 3.0.8)" = openssl-x86-v31-3.0.8.pixie ]
-[ "$(package_release_label main)" = snapshot ]
+[ "$(package_release_label main)" = unstable ]
 [ "$(package_release_label 14.4.0)" = 14.4.0 ]
 ver="$tmp/gtkver"
 mkdir -p "$ver/lib/arm64-v8a/pkgconfig"
 printf '%s\n' 'prefix=/' 'Name: GTK' 'Version: 4.24.1' > "$ver/lib/arm64-v8a/pkgconfig/gtk4.pc"
 tar -C "$ver" -cJf "$tmp/gtkver.tar.xz" .
 [ "$(package_release_label ae709f962a51f9108a1e6381bcfbd05bbaecc840 "$tmp/gtkver.tar.xz" arm64-v8a gtk)" = 4.24.1 ]
-[ "$(package_release_label main "$tmp/gtkver.tar.xz" arm64-v8a gtk)" = snapshot ]
+[ "$(package_release_label main "$tmp/gtkver.tar.xz" arm64-v8a gtk)" = unstable ]
 
 echo "publish package: ok"

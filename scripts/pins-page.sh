@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# release.pins and snapshot.pins are published on this project's GitHub Pages site.
+# release.pins and unstable.pins are published on this project's GitHub Pages site.
 # fetch copies that site into the working tree.
 # stage writes the site. A row this run did not change stays as it is on the site.
 set -euo pipefail
@@ -118,7 +118,7 @@ cmd_fetch() {
   local base name got
   base="$(base_dir)"
   mkdir -p "$base" "$dest"
-  for name in release.pins snapshot.pins; do
+  for name in release.pins unstable.pins; do
     got=0
     download_pins "$name" "$dest/$name" || got=$?
     if [ "$got" -eq 0 ]; then
@@ -135,7 +135,7 @@ cmd_fetch() {
 }
 
 # The published version is the one in the file name.
-# openssl-arm-v31-3.0.8.pixie is 3.0.8. A commit with no version in the name is snapshot.
+# openssl-arm-v31-3.0.8.pixie is 3.0.8. A commit with no version in the name is unstable.
 published_label() {
   local track=$1 url=$2 version
   version="$(printf '%s\n' "$url" | sed -n 's/.*-v[0-9][0-9]*-\([^/]*\)\.pixie$/\1/p')"
@@ -169,7 +169,7 @@ pins_rows_html() {
     done < <(jq -r '.packages[] | [.name, .abi, .track, (.url // "")] | @tsv' "$file")
   }
   pins_collect "$site/release.pins" release
-  pins_collect "$site/snapshot.pins" snapshot
+  pins_collect "$site/unstable.pins" unstable
 
   pins_cell() {
     local name=$1 side=$2 matches uniq
@@ -225,7 +225,7 @@ pins_rows_html() {
     [ -n "$name" ] || continue
     printf '<tr><th scope="row">%s</th>' "$(html_text "$name")"
     pins_cell "$name" release
-    pins_cell "$name" snapshot
+    pins_cell "$name" unstable
     printf '</tr>\n'
   done < "$rows.names"
   rm -f "$rows" "$rows.names"
@@ -253,13 +253,13 @@ write_index() {
   <h1>pixiewood-pkgs</h1>
   <p>These are the package lists for the Android libraries. A pin names a <code>.pixie</code> file on a GitHub release. <a href="https://github.com/roojs/pixie-pkg">pixie-pkg</a> reads these files and installs the libraries.</p>
   <ul>
-    <li><a href="release.pins"><code>release.pins</code></a> is the released versions. The version is the file name, for example <code>openssl-arm-v31-3.0.8.pixie</code>.</li>
-    <li><a href="snapshot.pins"><code>snapshot.pins</code></a> is a branch, such as <code>main</code>. Those files are named <code>snapshot</code>. GTK HEAD is the snapshot that matters when a build needs it from there.</li>
+    <li><a href="release.pins"><code>release.pins</code></a> is the <strong>stable</strong> pinned stack (version in the file name, for example <code>openssl-arm-v31-3.0.8.pixie</code>).</li>
+    <li><a href="unstable.pins"><code>unstable.pins</code></a> is <strong>unstable</strong>: pre-gtk dependencies for building gtk in your own tree — not gtk/gdk pixies from this project.</li>
   </ul>
-  <p>Each row is the library published now. The number is the version in the file name. The wrap in this repository names the upstream source the next build compiles. A numbered wrap moves to the newest release on that same version line. A branch or a commit stays as written. The daily monitor builds a library when that source or its recipe has changed. A build that fails leaves the published file in place.</p>
+  <p>Each row is the library published now. Stable rows use numbered versions; unstable rows use <code>-unstable.pixie</code> until you republish a package.</p>
   <table>
     <thead>
-      <tr><th scope="col">Package</th><th scope="col">Release</th><th scope="col">Snapshot</th></tr>
+      <tr><th scope="col">Package</th><th scope="col">Stable</th><th scope="col">Unstable</th></tr>
     </thead>
     <tbody>
 ${table}
@@ -278,7 +278,7 @@ cmd_stage() {
   base="$(base_dir)"
   site="$out"
   mkdir -p "$site"
-  for name in release.pins snapshot.pins; do
+  for name in release.pins unstable.pins; do
     if [ ! -f "$dest/$name" ]; then
       echo "Pin file is missing: $dest/$name" >&2
       return 1

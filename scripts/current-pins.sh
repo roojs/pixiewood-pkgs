@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# release.pins and snapshot.pins are the package lists.
-# release.pins names official releases. snapshot.pins names snapshots.
+# release.pins (stable) and unstable.pins are the package lists.
 # The published lists are on this project's GitHub Pages site.
 set -euo pipefail
 
@@ -363,9 +362,9 @@ cmd_previous() {
   base="$(gtk_target_base "$ROOT/packages/gtk/targets")" || return 1
   declare -A row_track=() row_resolved=() row_inputs=() row_url=()
   local file fill got_abi got_gtk name track resolved inputs url
-  for file in "$ROOT/release.pins" "$ROOT/snapshot.pins"; do
+  for file in "$ROOT/release.pins" "$ROOT/unstable.pins"; do
     [ -f "$file" ] || continue
-    if [ "$file" = "$ROOT/snapshot.pins" ]; then
+    if [ "$file" = "$ROOT/unstable.pins" ]; then
       fill=1
     else
       fill=0

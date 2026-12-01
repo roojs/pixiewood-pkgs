@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Decide where a package comes from, for prove and for a real sysroot build.
-# A published release version is used as it stands. A snapshot pin is used when
+# A published release version is used as it stands. An unstable pin is used when
 # that package's recipe has not changed since the pin was committed. Otherwise
 # a tarball in the package cache is used when it matches this resolve.
 # Otherwise the package is built.
@@ -59,7 +59,7 @@ obtain_pin_commit() {
   local top
   top="$(cd "$ROOT" && pwd)"
   case "$file" in
-    "$top"/release.pins|"$ROOT"/release.pins|"$top"/snapshot.pins|"$ROOT"/snapshot.pins)
+    "$top"/release.pins|"$ROOT"/release.pins|"$top"/unstable.pins|"$ROOT"/unstable.pins)
       git -C "$ROOT" log -1 --format=%H -- "$file" 2>/dev/null || true
       ;;
   esac
@@ -121,7 +121,7 @@ obtain_decide() {
     cur_track="$(obtain_wrap_track "$name")"
     cur_label="$(package_track_label "$cur_track")"
     pin_commit="$(obtain_pin_commit "$pins")"
-    if [ "$cur_label" != snapshot ] && [ "$pin_label" = "$cur_label" ]; then
+    if [ "$cur_label" != unstable ] && [ "$pin_label" = "$cur_label" ]; then
       if [ -z "$pin_commit" ]; then
         if [ -n "$current_inputs" ] && [ "$pin_inputs" != "$current_inputs" ]; then
           :
@@ -137,12 +137,12 @@ obtain_decide() {
         return 0
       fi
     fi
-    if [ "$cur_label" != snapshot ] \
+    if [ "$cur_label" != unstable ] \
       && failure_seen "$abi" "$name" "$cur_track" "$current_inputs"; then
       printf 'pin\t%s\n' "$pin_url"
       return 0
     fi
-    if [ "$cur_label" = snapshot ] || [ -z "$cur_track" ]; then
+    if [ "$cur_label" = unstable ] || [ -z "$cur_track" ]; then
       if obtain_pin_current "$name" "$pin_resolved" "$pin_inputs" "$current_resolved" "$current_inputs" "$pins"; then
         printf 'pin\t%s\n' "$pin_url"
         return 0

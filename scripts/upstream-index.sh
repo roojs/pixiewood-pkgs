@@ -12,12 +12,12 @@ distro_get() {
   sed -n "s/^${key}=//p" "$ROOT/android-distro.conf" | head -n1 | tr -d '[:space:]'
 }
 
-# openssl-3.0.8.tar.gz -> 3.0.8. A branch or a commit is snapshot.
+# openssl-3.0.8.tar.gz -> 3.0.8. A branch or a commit is unstable (moving head).
 package_track_label() {
   local track=$1 base version
   case "$track" in
-    main|master|HEAD|head|trunk|snapshot)
-      printf 'snapshot\n'
+    main|master|HEAD|head|trunk|snapshot|unstable)
+      printf 'unstable\n'
       return 0
       ;;
   esac
@@ -34,7 +34,7 @@ package_track_label() {
     printf '%s\n' "$version"
     return 0
   fi
-  printf 'snapshot\n'
+  printf 'unstable\n'
 }
 
 # Version from the built pkg-config file. A commit pin still has one.
@@ -73,18 +73,18 @@ package_built_version() {
   printf '%s\n' "$version"
 }
 
-# A release tag or tarball keeps that version. A branch is snapshot.
+# A release tag or tarball keeps that version. A branch is unstable.
 # A commit uses the version compiled into the package.
 package_release_label() {
   local track=$1 tarball=${2:-} abi=${3:-} name=${4:-} label version
   case "$track" in
     main|master|HEAD|head|trunk)
-      printf 'snapshot\n'
+      printf 'unstable\n'
       return 0
       ;;
   esac
   label="$(package_track_label "$track")"
-  if [ "$label" != snapshot ]; then
+  if [ "$label" != unstable ]; then
     printf '%s\n' "$label"
     return 0
   fi
@@ -92,7 +92,7 @@ package_release_label() {
     printf '%s\n' "$version"
     return 0
   fi
-  printf 'snapshot\n'
+  printf 'unstable\n'
 }
 
 # The file name uses a short arch. Libraries stay in lib/arm64-v8a and lib/x86_64.
@@ -104,7 +104,7 @@ package_abi_label() {
   esac
 }
 
-# openssl-arm-v31-3.0.8.pixie, or ...-snapshot.pixie.
+# openssl-arm-v31-3.0.8.pixie, or ...-unstable.pixie.
 # v31 is the API level in android-distro.conf.
 package_asset_name() {
   local name=$1 abi=$2 version=$3 api label
@@ -454,7 +454,7 @@ cmd_plan() {
     release_done=0
     named_force=0
     if [ -n "${prev_seen[$name]:-}" ] && [ -n "$url" ] && [ "$url" != "-" ] \
-      && [ "$cur_label" != snapshot ] && [ "$cur_label" = "$prev_label" ] \
+      && [ "$cur_label" != unstable ] && [ "$cur_label" = "$prev_label" ] \
       && [ "${prev_resolved[$name]}" = "${have_resolved[$name]}" ] \
       && [ "${prev_inputs[$name]}" = "${have_inputs[$name]}" ]; then
       release_done=1
@@ -489,7 +489,7 @@ cmd_plan() {
     # This version was already built with this recipe and did not succeed.
     # The published file remains the working one.
     if [ "$status" = build ] && [ "$force" != all ] && [ "$named_force" -eq 0 ] \
-      && [ "$cur_label" != snapshot ] && [ -n "$url" ] && [ "$url" != "-" ] \
+      && [ "$cur_label" != unstable ] && [ -n "$url" ] && [ "$url" != "-" ] \
       && failure_seen "$abi" "$name" "${have_track[$name]}" "${have_inputs[$name]}"; then
       status=keep
     fi

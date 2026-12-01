@@ -1,14 +1,19 @@
-name: Prove package
+name: Unstable release
 
+# Manual only — pre-gtk dependencies for gtk-on-a-branch; does not build gtk.
 on:
   workflow_dispatch:
     inputs:
-      through:
-        description: Last package to prove, from the start of build-order.txt. Each finished package is published before the next one starts. A later failure leaves those packages on the release.
+      gtk:
+        description: GTK target (pin context for unstable prove)
         type: string
-        default: freerdp
+        default: GNOME.main
+      through:
+        description: Last package from build-order.txt (must be before gtk, e.g. graphene).
+        type: string
+        default: graphene
       packages:
-        description: Explicit package list instead of through. Leave empty to use through.
+        description: Explicit package list instead of through.
         type: string
         default: ""
       arch:
@@ -42,18 +47,9 @@ jobs:
           path: |
             .cache/packages
             .cache/checkouts
-          key: packages-${{ inputs.arch || 'aarch64' }}-${{ github.run_id }}
+          key: unstable-${{ inputs.arch || 'aarch64' }}-${{ github.run_id }}
           restore-keys: |
-            packages-${{ inputs.arch || 'aarch64' }}-
-
-      - name: List restored packages
-        env:
-          CACHE_HIT: ${{ steps.packages.outputs.cache-hit }}
-          CACHE_MATCHED_KEY: ${{ steps.packages.outputs.cache-matched-key }}
-        run: |
-          echo "cache-hit=${CACHE_HIT:-false}"
-          echo "cache-matched-key=${CACHE_MATCHED_KEY:-none}"
-          scripts/list-package-cache.sh
+            unstable-${{ inputs.arch || 'aarch64' }}-
 
       - name: Install host packages
         run: scripts/ci-host-setup.sh
@@ -62,19 +58,22 @@ jobs:
         id: stamp
         run: echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
 
-      - name: Prove the named packages
+      - name: Prove pre-gtk unstable packages
         env:
           ARCH: ${{ inputs.arch || 'aarch64' }}
-          GTK_TARGET: gnome
-          THROUGH: ${{ inputs.through || 'gtk' }}
+          GTK_TARGET: ${{ inputs.gtk || 'GNOME.main' }}
+          THROUGH: ${{ inputs.through || 'graphene' }}
           PACKAGES: ${{ inputs.packages || '' }}
           GH_TOKEN: ${{ github.token }}
           PROVE_PUBLISH: "1"
           PROVE_CREATED: ${{ steps.stamp.outputs.created }}
         run: |
           set -euo pipefail
+          if [ "$THROUGH" = gtk ] || printf '%s\n' $PACKAGES | grep -qx gtk; then
+            echo "Unstable release must not build gtk (pre-gtk only)." >&2
+            exit 1
+          fi
           hash -r
-          meson --version
           args=(--arch "$ARCH" --gtk "$GTK_TARGET" --cache "$PWD/.cache/packages")
           if [ -n "$PACKAGES" ]; then
             args+=(--packages "$PACKAGES")
@@ -111,13 +110,13 @@ jobs:
           path: |
             .cache/packages
             .cache/checkouts
-          key: packages-${{ inputs.arch || 'aarch64' }}-${{ github.run_id }}
+          key: unstable-${{ inputs.arch || 'aarch64' }}-${{ github.run_id }}
 
       - name: Upload proved tarballs
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: prove-${{ inputs.arch || 'aarch64' }}
+          name: unstable-${{ inputs.arch || 'aarch64' }}
           path: out/prove/*.tar.xz
           if-no-files-found: ignore
 

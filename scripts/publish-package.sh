@@ -25,7 +25,7 @@ file=""
 upload=1
 
 usage() {
-  echo "Usage: $0 --name NAME --tarball FILE --arch ARCH --gtk TARGET --track TRACK --resolved REV --inputs HASH [--created STAMP] [--repo OWNER/NAME] [--file PATH] [--snapshot] [--no-upload]" >&2
+  echo "Usage: $0 --name NAME --tarball FILE --arch ARCH --gtk TARGET --track TRACK --resolved REV --inputs HASH [--created STAMP] [--repo OWNER/NAME] [--file PATH] [--unstable] [--no-upload]" >&2
   exit 2
 }
 
@@ -41,7 +41,7 @@ while [ "$#" -gt 0 ]; do
     --created) created=$2; shift 2 ;;
     --repo) repo=$2; shift 2 ;;
     --file) file=$2; shift 2 ;;
-    --snapshot) file="$ROOT/snapshot.pins"; shift ;;
+    --unstable) file="$ROOT/unstable.pins"; shift ;;
     --no-upload) upload=0; shift ;;
     -h|--help) usage ;;
     *) echo "Unknown argument: $1" >&2; usage ;;
@@ -64,7 +64,7 @@ label="$(package_pin_label "$name" "$gtk" "$repo")"
 asset="$(package_asset_name "$name" "$abi" "$(package_release_label "$track" "$tarball" "$abi" "$name")")"
 if [ -z "$file" ]; then
   case "$asset" in
-    *-snapshot.pixie) file="$ROOT/snapshot.pins" ;;
+    *-unstable.pixie|*-snapshot.pixie) file="$ROOT/unstable.pins" ;;
     *) file="$ROOT/release.pins" ;;
   esac
 fi

@@ -515,7 +515,7 @@ if grep -q '1.261107.tgz' "$tmp/gh.log"; then
   echo "publish wrote a release archive" >&2
   exit 1
 fi
-grep -q 'gtk-arm-v31-snapshot.pixie' "$tmp/gh.log"
+grep -q 'gtk-arm-v31-unstable.pixie' "$tmp/gh.log"
 if grep -q 'published.json' "$tmp/gh.log" || grep -q 'index-.*\.json' "$tmp/gh.log"; then
   echo "publish uploaded an index" >&2
   exit 1
@@ -528,7 +528,7 @@ if grep -q 'openssl-arm64-v8a.tar.xz' "$tmp/gh.log"; then
   echo "unchanged openssl was uploaded" >&2
   exit 1
 fi
-grep -q 'https://github.com/roojs/pixiewood-pkgs/releases/download/1.261107/gtk-arm-v31-snapshot.pixie' "$tmp/out/published.json"
+grep -q 'https://github.com/roojs/pixiewood-pkgs/releases/download/1.261107/gtk-arm-v31-unstable.pixie' "$tmp/out/published.json"
 grep -q '"version": "1.261107"' "$tmp/out/published.json"
 grep -q 'https://example.invalid/old/openssl.tar.xz' "$tmp/out/published.json"
 
@@ -545,15 +545,15 @@ case "$openssl_url" in
   "https://github.com/roojs/pixiewood-pkgs/releases/download/${openssl_release}/openssl-arm64-v8a-gnome.tar.xz") ;;
   *) echo "openssl pin URL is $openssl_url" >&2; exit 1 ;;
 esac
-if grep -q 'Knowles.android-ime' "$ROOT/release.pins" "$ROOT/snapshot.pins" "$ROOT/packages/gtk/targets" "$ROOT/build-order.txt"; then
+if grep -q 'Knowles.android-ime' "$ROOT/release.pins" "$ROOT/unstable.pins" "$ROOT/packages/gtk/targets" "$ROOT/build-order.txt"; then
   echo "the IME target is still in this distribution" >&2
   exit 1
 fi
-if grep -q 'webkitgtk-android' "$ROOT/release.pins" "$ROOT/snapshot.pins" "$ROOT/build-order.txt" "$ROOT/packages/probes"; then
+if grep -q 'webkitgtk-android' "$ROOT/release.pins" "$ROOT/unstable.pins" "$ROOT/build-order.txt" "$ROOT/packages/probes"; then
   echo "webkitgtk-android is still in this distribution" >&2
   exit 1
 fi
-if grep -q 'index-.*\.json' "$ROOT/release.pins" "$ROOT/snapshot.pins"; then
+if grep -q 'index-.*\.json' "$ROOT/release.pins" "$ROOT/unstable.pins"; then
   echo "a pin file points at an index instead of package tarballs" >&2
   exit 1
 fi
@@ -642,7 +642,7 @@ mv "$tmp/pins.x86" "$tmp/pins"
   --repo roojs/pixiewood-pkgs \
   --plan "$tmp/keep-plan.tsv"
 jq -e '.packages[] | select(.abi == "arm64-v8a" and .repo == "https://gitlab.gnome.org/GNOME/gtk.git" and .name == "openssl" and .track == "3.0.8" and .url == "https://example.invalid/old/openssl.tar.xz")' "$tmp/pins" >/dev/null
-jq -e '.packages[] | select(.abi == "arm64-v8a" and .name == "gtk" and .track == "android-ime" and (.url | endswith("gtk-arm-v31-snapshot.pixie")))' "$tmp/pins" >/dev/null
+jq -e '.packages[] | select(.abi == "arm64-v8a" and .name == "gtk" and .track == "android-ime" and (.url | endswith("gtk-arm-v31-unstable.pixie")))' "$tmp/pins" >/dev/null
 jq -e '.packages[] | select(.abi == "x86_64" and .repo == "x86_64" and .name == "glib")' "$tmp/pins" >/dev/null
 
 if [ -f "$ROOT/.gitattributes" ]; then
@@ -650,16 +650,16 @@ if [ -f "$ROOT/.gitattributes" ]; then
   exit 1
 fi
 if jq -e 'any(.packages[]; has("release"))' "$ROOT/release.pins" >/dev/null \
-  || jq -e 'any(.packages[]; has("release"))' "$ROOT/snapshot.pins" >/dev/null; then
+  || jq -e 'any(.packages[]; has("release"))' "$ROOT/unstable.pins" >/dev/null; then
   echo "a pin still stores release" >&2
   exit 1
 fi
-if jq -e '.packages[] | select(.url | endswith("-snapshot.pixie"))' "$ROOT/release.pins" >/dev/null; then
-  echo "release.pins names a snapshot" >&2
+if jq -e '.packages[] | select(.url | test("-unstable\\.pixie|-snapshot\\.pixie"))' "$ROOT/release.pins" >/dev/null; then
+  echo "release.pins names an unstable asset" >&2
   exit 1
 fi
-if jq -e '.packages[] | select(.url | endswith("-snapshot.pixie") | not)' "$ROOT/snapshot.pins" >/dev/null; then
-  echo "snapshot.pins names a release" >&2
+if jq -e '.packages[] | select(.url | test("-unstable\\.pixie|-snapshot\\.pixie") | not)' "$ROOT/unstable.pins" >/dev/null; then
+  echo "unstable.pins names a stable release asset" >&2
   exit 1
 fi
 
@@ -667,16 +667,16 @@ attr_work="$(mktemp -d)"
 attr_index="$(mktemp)"
 mkdir -p "$attr_work/packages/newlib"
 printf 'list\n' > "$attr_work/release.pins"
-printf 'list\n' > "$attr_work/snapshot.pins"
+printf 'list\n' > "$attr_work/unstable.pins"
 printf 'readme\n' > "$attr_work/README.md"
 printf 'package\n' > "$attr_work/packages/newlib/newlib.wrap"
 GIT_INDEX_FILE="$attr_index" git -C "$ROOT" read-tree --empty
-GIT_INDEX_FILE="$attr_index" git -C "$ROOT" --work-tree="$attr_work" add -- release.pins snapshot.pins README.md packages/newlib/newlib.wrap
+GIT_INDEX_FILE="$attr_index" git -C "$ROOT" --work-tree="$attr_work" add -- release.pins unstable.pins README.md packages/newlib/newlib.wrap
 attr_tree="$(GIT_INDEX_FILE="$attr_index" git -C "$ROOT" write-tree)"
 rm -f "$attr_index"
 git -C "$ROOT" archive "$attr_tree" | tar -t > "$tmp/source-archive.txt"
 grep -qx 'release.pins' "$tmp/source-archive.txt"
-grep -qx 'snapshot.pins' "$tmp/source-archive.txt"
+grep -qx 'unstable.pins' "$tmp/source-archive.txt"
 grep -qx 'README.md' "$tmp/source-archive.txt"
 grep -qx 'packages/newlib/newlib.wrap' "$tmp/source-archive.txt"
 

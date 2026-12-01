@@ -40,7 +40,7 @@ while [ "$#" -gt 0 ]; do
     --through) through=$2; shift 2 ;;
     --cache) cache=$2; shift 2 ;;
     --pins) pins=$2; shift 2 ;;
-    --snapshot) pins="$ROOT/snapshot.pins"; shift ;;
+    --unstable) pins="$ROOT/unstable.pins"; shift ;;
     --out) out=$2; shift 2 ;;
     --dry-run) dry=1; shift ;;
     --check) check=$2; shift 2 ;;
