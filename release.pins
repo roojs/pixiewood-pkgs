@@ -6,8 +6,8 @@
       "name": "openssl",
       "track": "openssl-3.0.8.tar.gz",
       "resolved": "6c13d2bf38fdf31eac3ce2a347073673f5d63263398f1f69d0df4a41253e4b3e",
-      "inputs": "e3295e795381e04e7b03c957721c7ad30d6b99b0324ca5b589b58191f946a63f",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/openssl-arm-v31-3.0.8.pixie"
+      "inputs": "ae013acf53f3a5ebdf6c18c09a2a7b457774ff14989a8f4c900890eb323b8caf",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/openssl-arm-v31-3.0.8.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -15,8 +15,8 @@
       "name": "libxml2",
       "track": "libxml2-2.15.3.tar.xz",
       "resolved": "78262a6e7ac170d6528ebfe2efccdf220191a5af6a6cd61ea4a9a9a5042c7a07",
-      "inputs": "6010cd2f58af92b873e121ea3c96bfd7da4abf2eeea65ea4000e215c14e7a6ee",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/libxml2-arm-v31-2.15.3.pixie"
+      "inputs": "ae154ac2e3c59789bfbba671bd52555270fde085af732a7b5ec25483a5c891c5",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/libxml2-arm-v31-2.15.3.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -24,8 +24,8 @@
       "name": "sqlite3",
       "track": "sqlite-amalgamation-3540100.zip",
       "resolved": "0a9c8e34352dad46006aa82836d5383bff9dc6bc9ce5a60553c05aa30e6ad1f9",
-      "inputs": "cecc1079780ad1b11c01169a30a2abaaf257f65f66c122c353fc090463c3dc4b",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/sqlite3-arm-v31-3540100.pixie"
+      "inputs": "3004c4c45a94e964ffafa8e903cf1d4bf1771a6339c3c88ef52f293b837be059",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/sqlite3-arm-v31-3540100.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -33,8 +33,8 @@
       "name": "nghttp2",
       "track": "nghttp2-1.71.0.tar.xz",
       "resolved": "c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116",
-      "inputs": "b45c1690870c7f43f5b88d25fbbb441991945457d3f37bec8f6be64f0f8b3a6d",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/nghttp2-arm-v31-1.71.0.pixie"
+      "inputs": "71a8733479a435b6215ce1d2fd65e7a8f66a6489b828c7ea2603c973a729dbb7",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/nghttp2-arm-v31-1.71.0.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -42,8 +42,8 @@
       "name": "libpsl",
       "track": "libpsl-0.21.5.tar.gz",
       "resolved": "1dcc9ceae8b128f3c0b3f654decd0e1e891afc6ff81098f227ef260449dae208",
-      "inputs": "7d856559e117cc6c9ad0372ccf81af80afbdb967ce23a24f74269809ea67a8bf",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/libpsl-arm-v31-0.21.5.pixie"
+      "inputs": "442891ea7b6282c1b19ea07e011dd6ebcb4dfcc5c6ed5e175dc3743ebeb05d86",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/libpsl-arm-v31-0.21.5.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -51,8 +51,8 @@
       "name": "glib",
       "track": "2.91.0",
       "resolved": "2641aecc10f9686b0711465b1198e79d56317b18",
-      "inputs": "a5af3828bcf2622944efc39882dcacbe477b181932c97b9970f087546bb78074",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/glib-arm-v31-2.91.0.pixie"
+      "inputs": "65c2392d34f6778ef491c2cd974237c3176f63a59df6609087aaea3827ff0c91",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/glib-arm-v31-2.91.0.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -60,8 +60,8 @@
       "name": "gee",
       "track": "libgee-0.20.8.tar.xz",
       "resolved": "189815ac143d89867193b0c52b7dc31f3aa108a15f04d6b5dca2b6adfad0b0ee",
-      "inputs": "ae3740a0ae5f2353fc65ec04edd8117455a8d07f3ccf5acafd57895182dd33a2",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/gee-arm-v31-0.20.8.pixie"
+      "inputs": "3282eff4d8cac4b09b993a3dd4ea6bfeee785aa5267b946a504ea03716cf3761",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/gee-arm-v31-0.20.8.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -69,8 +69,8 @@
       "name": "json-glib",
       "track": "json-glib-1.10.8.tar.xz",
       "resolved": "55c5c141a564245b8f8fbe7698663c87a45a7333c2a2c56f06f811ab73b212dd",
-      "inputs": "b75fa3b5073b882ed4527df7768f6b21debd17b54f652545ee0668973584ef16",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/json-glib-arm-v31-1.10.8.pixie"
+      "inputs": "9bbdfe15eaf55d453a09eda1835fad53f5a66902e47bc3d1ffc606624cad72ff",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/json-glib-arm-v31-1.10.8.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -78,8 +78,8 @@
       "name": "fribidi",
       "track": "v1.0.18",
       "resolved": "15393e4937aa95bcf865d92143735746aeb654fa",
-      "inputs": "218e26cea7bc6a4de28403122e0b3b4f82e61ae0695bb2c5c8afcfdac531b922",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/fribidi-arm-v31-1.0.18.pixie"
+      "inputs": "cfe50628c2b08becdabed83e76b4c7d5d8eb4b6f2010a23c7e5a6ce819e316d6",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/fribidi-arm-v31-1.0.18.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -87,7 +87,7 @@
       "name": "pixman",
       "track": "pixman-0.43.4.tar.gz",
       "resolved": "a0624db90180c7ddb79fc7a9151093dc37c646d8c38d3f232f767cf64b85a226",
-      "inputs": "718791fd3aaeb74d4a07f82dd8a4dcdc639fb9acdf067d2929935d61bd7b4eb9",
+      "inputs": "039f59b71bc8c36ce38e54af50e47bfa34dc8bd0e1016e9b9f90f23b5d5908a1",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/pixman-arm-v31-0.43.4.pixie"
     },
     {
@@ -96,7 +96,7 @@
       "name": "cairo",
       "track": "1.18.6",
       "resolved": "018b3424a10ecd37450360f21454ecf0f3007e17",
-      "inputs": "a6ae3dd86b92318df1b07dd68b618d2a0e37505906a43bbfb4fdae7cb7f651fd",
+      "inputs": "37eccd4754facf43f4406de924b76b8791630f7bc442f59fc3d00fe2bd897708",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/cairo-arm-v31-1.18.6.pixie"
     },
     {
@@ -105,7 +105,7 @@
       "name": "harfbuzz",
       "track": "14.6.0",
       "resolved": "c7a7457b7385f33178e8cf87615ca077a810bbe7",
-      "inputs": "04bc31fb3a86a0c9704a7335c1c903678959b2b4759b485c1797e47d41b167ad",
+      "inputs": "9bc0dce1a76694a7116759ea53e9b25ef3ec87456504ca1fa06907ed39269706",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/harfbuzz-arm-v31-14.6.0.pixie"
     },
     {
@@ -123,7 +123,7 @@
       "name": "libjpeg-turbo",
       "track": "libjpeg-turbo-3.2.0.tar.gz",
       "resolved": "6f30092cef9fb839779646608f4ee14ae3cbac989c47fa05e841b0841f09878e",
-      "inputs": "b3e8c05427531f8e34a61d4c9a7521c169fbc2512ecf123b52e0cd4c165cc937",
+      "inputs": "c9508e5506245fab9acbec81991a64e167c7398616cd34de3546f776f94b5c4b",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/libjpeg-turbo-arm-v31-3.2.0.pixie"
     },
     {
@@ -132,7 +132,7 @@
       "name": "libtiff",
       "track": "tiff-4.7.2.tar.gz",
       "resolved": "4996f0c4f93094719b1ca5c6279b20e588773ba8a247533e486416fb662ddb88",
-      "inputs": "7eace5f944009d24711f44ef9e33eeae233b42c31f998b099addb68005dafa6b",
+      "inputs": "12ea5fd8f6a8f548666153ad41188098a41fdd19b427bf1691c4ca98838265d1",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/libtiff-arm-v31-4.7.2.pixie"
     },
     {
@@ -141,7 +141,7 @@
       "name": "gdk-pixbuf",
       "track": "2.44.8",
       "resolved": "0bd66153abb6bd548febb82337db79cbefe694b0",
-      "inputs": "3cacf8f90e391a028f08f3412e80642bd8dfd0b732833133e5a66279f021c385",
+      "inputs": "14e0f324646a3ae6f19a205ffeff752e72dc59c46cb6c2717abeaec3f76c7e3d",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/gdk-pixbuf-arm-v31-2.44.8.pixie"
     },
     {
@@ -150,7 +150,7 @@
       "name": "libepoxy",
       "track": "2df68f811fc1a5f0a6d372ecdb887333ad3f540f",
       "resolved": "2df68f811fc1a5f0a6d372ecdb887333ad3f540f",
-      "inputs": "97c8b31f3527989a00835ab62182f8e210beeaeb4452fff929c40e564601c3ec",
+      "inputs": "5224c92a4b646977d150588aad55a87fd4db1f1e944ddc0b3bfced9321313c01",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/libepoxy-arm-v31-1.5.11.pixie"
     },
     {
@@ -159,7 +159,7 @@
       "name": "graphene",
       "track": "f89522ca60a76512b8b85c7b8e4d16b94849f22f",
       "resolved": "f89522ca60a76512b8b85c7b8e4d16b94849f22f",
-      "inputs": "eb1b76c180b4e16d22fbc000f47a8eb6995447c32692760d392ba1c1d0397bcf",
+      "inputs": "c574114ea7c7dd85c3070d6458ff18fd17230a5c6968cf1d3632e655597d072a",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/graphene-arm-v31-1.11.1.pixie"
     },
     {
@@ -168,7 +168,7 @@
       "name": "gtk",
       "track": "ae709f962a51f9108a1e6381bcfbd05bbaecc840",
       "resolved": "ae709f962a51f9108a1e6381bcfbd05bbaecc840",
-      "inputs": "c5bc4cfab5b3ffac6e272ef5a811a0bd28c982cda7ccde4cddb6cc65b4a8fbae",
+      "inputs": "079917378d0dce427d7d2f18a465c32cd6fede1834d73535d3933e627d712c9b",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/gtk-arm-v31-4.24.1.pixie"
     },
     {
@@ -177,7 +177,7 @@
       "name": "libadwaita",
       "track": "1.10.0",
       "resolved": "c9ab118612eee92324143783c4641c98eaded3f0",
-      "inputs": "f57270d6faa9254fa9579dd862158ad0007f0bc915cba1391834528c74cf60b1",
+      "inputs": "fe5a97922bb752ea8f1a8bdd1bf39cf56ddb41605aee63c0cec800c14dc42e25",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/libadwaita-arm-v31-1.10.0.pixie"
     },
     {
@@ -186,7 +186,7 @@
       "name": "gtksourceview",
       "track": "gtksourceview-5.16.0.tar.xz",
       "resolved": "ab35d420102f3e8b055dd3b8642d3a48209f888189e6254d0ffb4b6a7e8c3566",
-      "inputs": "0a31fc2c5670722c9a92cbd44c3d6e28fb6ef9fb5f68b7208d9e70feca7ca962",
+      "inputs": "7ea9d598e60143b251960afe59c91770f83b442a28532c87e4c6f45fa33f3f18",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/gtksourceview-arm-v31-5.16.0.pixie"
     },
     {
@@ -195,7 +195,7 @@
       "name": "libsoup",
       "track": "libsoup-3.6.5.tar.xz",
       "resolved": "6891765aac3e949017945c3eaebd8cc8216df772456dc9f460976fbdb7ada234",
-      "inputs": "cfed9e235dc082337c9fcaa4791687fa836b03aaacad7ac7cedbff76a3e54ff5",
+      "inputs": "f200e341ecab1725d23fe6cd341969259077872b5d29bc7867c302a0de1d44b0",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/libsoup-arm-v31-3.6.5.pixie"
     },
     {
@@ -204,7 +204,7 @@
       "name": "glib-networking",
       "track": "glib-networking-2.80.1.tar.xz",
       "resolved": "b80e2874157cd55071f1b6710fa0b911d5ac5de106a9ee2a4c9c7bee61782f8e",
-      "inputs": "4a7be73482570d36052cf1f208041d50acb2b09fcf8d17e0f963175b121b5fe7",
+      "inputs": "65974b78c4ebcf7c3cfe09d8bf49ae03c43c3897661e996fd17a3a5e04826230",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/glib-networking-arm-v31-2.80.1.pixie"
     },
     {
@@ -319,10 +319,19 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "freerdp",
-      "track": "freerdp-3.33.1.tar.gz",
-      "resolved": "4431bbf04d370545cfe2924b9d9f116b95c90c64ff156b2550bbaf82d34e7124",
-      "inputs": "73611343ef324beaab406552ace64d90d00160df07a4cd60e8c6cfdbbcd28d27",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261127/freerdp-arm-v31-3.33.1.pixie"
+      "track": "freerdp-3.34.0.tar.gz",
+      "resolved": "f76bf5dd164b8ed12b6be1763aec5355614d6424aeeefc26812b869c5734b080",
+      "inputs": "a893ea205dee625ea8635499d750f21151dbeb08a46c0db47498cf79731ec5c2",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261130/freerdp-arm-v31-3.34.0.pixie"
+    },
+    {
+      "abi": "arm64-v8a",
+      "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
+      "name": "freetype",
+      "track": "freetype-2.15.0.tar.xz",
+      "resolved": "93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5",
+      "inputs": "9ea28f3416f386c90761b6dc8ab795924a6ca05ec446ec5b87357f1020e4e94f",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/freetype-arm-v31-2.15.0.pixie"
     }
   ]
 }
