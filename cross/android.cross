@@ -55,7 +55,7 @@ brotli = 'disabled'
 harfbuzz = 'disabled'
 
 [libpng:project options]
-tests = 'disabled'
+tests = false
 
 [pixman:project options]
 tests = 'disabled'
