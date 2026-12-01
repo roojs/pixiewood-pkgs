@@ -561,7 +561,11 @@ fi
 grep -q "$(basename "$openssl_url")" "$tmp/previous-pins.json"
 grep -q 'fontconfig-arm-v31-snapshot.pixie' "$tmp/previous-pins.json"
 "$ROOT/scripts/current-pins.sh" index --abi arm64-v8a --gtk gnome --out "$tmp/pins-index.json"
-index_release="1.${openssl_release:2:6}"
+# index version follows gtk's pin tag (see current-pins.sh cmd_index), not necessarily openssl's.
+gtk_url="$(jq -r '.packages[] | select(.abi == "arm64-v8a" and .repo == "https://gitlab.gnome.org/GNOME/gtk.git" and .name == "gtk") | .url' "$ROOT/release.pins")"
+gtk_release="$(printf '%s\n' "$gtk_url" | sed -n 's|.*/releases/download/\(1\.[0-9][0-9]*\)/.*|\1|p')"
+[ -n "$gtk_release" ]
+index_release="1.${gtk_release:2:6}"
 grep -q "\"version\": \"$index_release\"" "$tmp/pins-index.json"
 grep -q "$(basename "$openssl_url")" "$tmp/pins-index.json"
 if grep -q 'webkitgtk-android' "$tmp/pins-index.json"; then
