@@ -6,7 +6,7 @@
       "name": "fontconfig",
       "track": "main",
       "resolved": "9564f0d1d00c46dc32bbbe4abcd6d71200786173",
-      "inputs": "78d1faed1ee469d3b74f79519841b27a464242a84254130c7d98b20ea42bec99",
+      "inputs": "9bceb250e9278dce0d6adf3863a564e1e20ae2c4054749f28cfcb26ce32fe77e",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/fontconfig-arm-v31-snapshot.pixie"
     },
     {
