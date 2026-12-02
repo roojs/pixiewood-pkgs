@@ -42,8 +42,16 @@ while [ "$#" -gt 0 ]; do
     --created) created=$2; shift 2 ;;
     --repo) repo=$2; shift 2 ;;
     --file) file=$2; shift 2 ;;
-    --unstable) file="$ROOT/unstable.pins"; shift ;;
-    --unstable-lane) unstable_lane=1; file="$ROOT/unstable.pins"; shift ;;
+    --unstable)
+      unstable_lane=1
+      [ -z "$file" ] && file="$ROOT/unstable.pins"
+      shift
+      ;;
+    --unstable-lane)
+      unstable_lane=1
+      [ -z "$file" ] && file="$ROOT/unstable.pins"
+      shift
+      ;;
     --no-upload) upload=0; shift ;;
     -h|--help) usage ;;
     *) echo "Unknown argument: $1" >&2; usage ;;
