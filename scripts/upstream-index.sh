@@ -296,10 +296,9 @@ cmd_resolve() {
     for dir in "$packages"/*/; do
       [ -d "$dir" ] || continue
       name="$(basename "$dir")"
-      if ! wrap="$(package_recipe_wrap "$ROOT" "$name" "$gtk")"; then
+      if ! wrap="$(package_recipe_wrap_dir "$dir" "$name" "$gtk")"; then
         continue
       fi
-      [ -f "$wrap" ] || continue
       if [ "$name" = gtk ]; then
         track="$rev"
         kind=git
