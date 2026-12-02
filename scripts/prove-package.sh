@@ -87,6 +87,9 @@ prove_tarball() {
     [ -n "$token" ] || continue
     local found=""
     found="$(grep -E "^(\./)?lib/${abi}/pkgconfig/${token}\.pc$" "$listing" | head -n1 || true)"
+    if [ -z "$found" ]; then
+      found="$(grep -E "^(\./)?lib/${abi}/pkgconfig/${token}2\.pc$" "$listing" | head -n1 || true)"
+    fi
     if [ -n "$found" ] && [ -z "$pc" ]; then
       pc="$found"
     fi

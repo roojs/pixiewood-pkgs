@@ -84,14 +84,14 @@ jobs:
           scripts/prove-package.sh "${args[@]}"
 
       - name: Commit published pin lists
-        if: ${{ always() && !cancelled() }}
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
         run: scripts/commit-pin-lists.sh
 
       - name: Stage the pin page
         id: page
-        if: ${{ always() && !cancelled() }}
+        if: success()
         run: |
           set -euo pipefail
           scripts/pins-page.sh stage --out site

@@ -559,7 +559,7 @@ if grep -q 'index-.*\.json' "$ROOT/release.pins" "$ROOT/unstable.pins"; then
 fi
 "$ROOT/scripts/current-pins.sh" previous --abi arm64-v8a --gtk gnome --out "$tmp/previous-pins.json"
 grep -q "$(basename "$openssl_url")" "$tmp/previous-pins.json"
-grep -q 'fontconfig-arm-v31-2.16.2.pixie' "$tmp/previous-pins.json"
+grep -q 'fontconfig-arm-v31-2.18.1.pixie' "$tmp/previous-pins.json"
 "$ROOT/scripts/current-pins.sh" index --abi arm64-v8a --gtk gnome --out "$tmp/pins-index.json"
 # index version follows gtk's pin tag (see current-pins.sh cmd_index), not necessarily openssl's.
 gtk_url="$(jq -r '.packages[] | select(.abi == "arm64-v8a" and .repo == "https://gitlab.gnome.org/GNOME/gtk.git" and .name == "gtk") | .url' "$ROOT/release.pins")"

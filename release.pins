@@ -337,10 +337,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "fontconfig",
-      "track": "2.16.2",
-      "resolved": "c1bdf4f542f56d3b5035ec2806ed7a685f831c1b",
-      "inputs": "772ca23ad05fbeacbcf5a370a68573634914ca9970fc2be80c2d949f5ddd2b1a",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/fontconfig-arm-v31-2.16.2.pixie"
+      "track": "2.18.1",
+      "resolved": "d87ec67db56518e9e9c36ff38f151dfc9b728b2e",
+      "inputs": "bb98884ca048d3e8c9d5faa7367f1c8adb40681f0a50f62293fcd050cced5c4f",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/fontconfig-arm-v31-2.18.1.pixie"
     },
     {
       "abi": "arm64-v8a",

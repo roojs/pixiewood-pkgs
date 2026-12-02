@@ -4,7 +4,7 @@ url = https://gitlab.freedesktop.org/fontconfig/fontconfig.git
 push-url = git@gitlab.freedesktop.org:fontconfig/fontconfig.git
 depth = 1
 # Stable production pin; moving head is packages/fontconfig/overrides/GNOME.main.wrap.
-revision = 2.16.2
+revision = 2.18.1
 
 [provide]
 fontconfig = fontconfig_dep
