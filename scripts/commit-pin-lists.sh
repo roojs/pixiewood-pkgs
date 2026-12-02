@@ -16,6 +16,9 @@ git config user.email "${GIT_AUTHOR_EMAIL:-41898282+github-actions[bot]@users.no
 shopt -s nullglob
 changed=0
 for file in failures.tsv release.pins unstable.pins; do
+  if [ "$file" = release.pins ] && [ "${PIN_COMMIT_SKIP_RELEASE:-0}" = 1 ]; then
+    continue
+  fi
   if [ -f "$file" ] && [ -n "$(git status --porcelain -- "$file")" ]; then
     git add -- "$file"
     changed=1

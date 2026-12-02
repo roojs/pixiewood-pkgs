@@ -6,6 +6,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=gtk-target.sh
 source "$ROOT/scripts/gtk-target.sh"
+# shellcheck source=package-recipe.sh
+source "$ROOT/scripts/package-recipe.sh"
 
 distro_get() {
   local key=$1
@@ -173,6 +175,7 @@ index_shared_hash() {
       "$ROOT/scripts/vapi-stage.sh" \
       "$ROOT/scripts/pixie-tree.sh" \
       "$ROOT/scripts/gtk-target.sh" \
+      "$ROOT/scripts/package-recipe.sh" \
       "$ROOT/scripts/build-changed.sh"
     printf 'api=%s\nndk=%s\n' "$api" "$ndk"
   } | sha256sum | awk '{print $1}'
@@ -293,7 +296,9 @@ cmd_resolve() {
     for dir in "$packages"/*/; do
       [ -d "$dir" ] || continue
       name="$(basename "$dir")"
-      wrap="$dir/$name.wrap"
+      if ! wrap="$(package_recipe_wrap "$ROOT" "$name" "$gtk")"; then
+        continue
+      fi
       [ -f "$wrap" ] || continue
       if [ "$name" = gtk ]; then
         track="$rev"

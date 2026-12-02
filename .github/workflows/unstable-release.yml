@@ -66,6 +66,8 @@ jobs:
           PACKAGES: ${{ inputs.packages || '' }}
           GH_TOKEN: ${{ github.token }}
           PROVE_PUBLISH: "1"
+          PROVE_UNSTABLE_LANE: "1"
+          PIN_COMMIT_SKIP_RELEASE: "1"
           PROVE_CREATED: ${{ steps.stamp.outputs.created }}
         run: |
           set -euo pipefail
@@ -74,7 +76,7 @@ jobs:
             exit 1
           fi
           hash -r
-          args=(--arch "$ARCH" --gtk "$GTK_TARGET" --cache "$PWD/.cache/packages")
+          args=(--unstable --arch "$ARCH" --gtk "$GTK_TARGET" --cache "$PWD/.cache/packages")
           if [ -n "$PACKAGES" ]; then
             args+=(--packages "$PACKAGES")
           else

@@ -23,9 +23,10 @@ created=""
 repo="${GITHUB_REPOSITORY:-roojs/pixiewood-pkgs}"
 file=""
 upload=1
+unstable_lane=0
 
 usage() {
-  echo "Usage: $0 --name NAME --tarball FILE --arch ARCH --gtk TARGET --track TRACK --resolved REV --inputs HASH [--created STAMP] [--repo OWNER/NAME] [--file PATH] [--unstable] [--no-upload]" >&2
+  echo "Usage: $0 --name NAME --tarball FILE --arch ARCH --gtk TARGET --track TRACK --resolved REV --inputs HASH [--created STAMP] [--repo OWNER/NAME] [--file PATH] [--unstable] [--unstable-lane] [--no-upload]" >&2
   exit 2
 }
 
@@ -42,6 +43,7 @@ while [ "$#" -gt 0 ]; do
     --repo) repo=$2; shift 2 ;;
     --file) file=$2; shift 2 ;;
     --unstable) file="$ROOT/unstable.pins"; shift ;;
+    --unstable-lane) unstable_lane=1; file="$ROOT/unstable.pins"; shift ;;
     --no-upload) upload=0; shift ;;
     -h|--help) usage ;;
     *) echo "Unknown argument: $1" >&2; usage ;;
@@ -61,7 +63,11 @@ fi
 created="${created:-$(date -u +%Y-%m-%dT%H:%M:%SZ)}"
 tag="$(release_version "$created")" || exit 1
 label="$(package_pin_label "$name" "$gtk" "$repo")"
-asset="$(package_asset_name "$name" "$abi" "$(package_release_label "$track" "$tarball" "$abi" "$name")")"
+release_label="$(package_release_label "$track" "$tarball" "$abi" "$name")"
+if [ "$unstable_lane" -eq 1 ]; then
+  release_label=unstable
+fi
+asset="$(package_asset_name "$name" "$abi" "$release_label")"
 if [ -z "$file" ]; then
   case "$asset" in
     *-unstable.pixie|*-snapshot.pixie) file="$ROOT/unstable.pins" ;;

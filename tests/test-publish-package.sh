@@ -63,6 +63,23 @@ grep -q 'Published gtk 1.261108' "$tmp/gtk.out"
 jq -e '.packages[] | select(.name == "gtk" and (.url | endswith("gtk-arm-v31-unstable.pixie")))' "$tmp/pins" >/dev/null
 jq -e '.packages[] | select(.name == "glib" and .track == "gtrack")' "$tmp/pins" >/dev/null
 
+jq -n '{packages: []}' > "$tmp/unstable-pins"
+printf 'bytes\n' > "$tmp/pango.tar.xz"
+"$ROOT/scripts/publish-package.sh" \
+  --name pango \
+  --tarball "$tmp/pango.tar.xz" \
+  --arch aarch64 \
+  --gtk GNOME.main \
+  --track 1.90 \
+  --resolved pango-hash \
+  --inputs pango-in \
+  --created 2026-11-08T01:02:03Z \
+  --repo roojs/pixiewood-pkgs \
+  --file "$tmp/unstable-pins" \
+  --unstable-lane \
+  --no-upload > "$tmp/pango.out"
+jq -e '.packages[] | select(.name == "pango" and (.url | endswith("pango-arm-v31-unstable.pixie")))' "$tmp/unstable-pins" >/dev/null
+
 if "$ROOT/scripts/publish-package.sh" \
   --name openssl \
   --tarball "$tmp/missing.tar.xz" \
@@ -83,6 +100,9 @@ grep -q 'PROVE_PUBLISH' "$ROOT/scripts/prove-package.sh"
 grep -q 'PROVE_PUBLISH' "$ROOT/.github/workflows/stable-release.yml"
 grep -q 'contents: write' "$ROOT/.github/workflows/stable-release.yml"
 grep -q 'PROVE_PUBLISH' "$ROOT/.github/workflows/unstable-release.yml"
+grep -q 'PROVE_UNSTABLE_LANE' "$ROOT/.github/workflows/unstable-release.yml"
+grep -q 'PIN_COMMIT_SKIP_RELEASE' "$ROOT/.github/workflows/unstable-release.yml"
+grep -q -- '--unstable' "$ROOT/.github/workflows/unstable-release.yml"
 [ ! -f "$ROOT/.github/workflows/monitor-upstreams.yml" ]
 
 hdr="$tmp/headers"

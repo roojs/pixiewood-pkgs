@@ -31,11 +31,11 @@ assert_pinned "$ROOT/packages/pango/pango.wrap"
 assert_pinned "$ROOT/packages/gdk-pixbuf/gdk-pixbuf.wrap"
 assert_pinned "$ROOT/packages/libepoxy/libepoxy.wrap"
 assert_pinned "$ROOT/packages/graphene/graphene.wrap"
+assert_pinned "$ROOT/packages/fontconfig/fontconfig.wrap"
 
-fontconfig_rev="$(revision_of "$ROOT/packages/fontconfig/fontconfig.wrap")"
-if [ "$fontconfig_rev" != "main" ]; then
-  echo "fontconfig.wrap changed upstream pin unexpectedly: $fontconfig_rev" >&2
-  echo "If you pinned it, update this test and the release notes." >&2
+fontconfig_unstable="$(revision_of "$ROOT/packages/fontconfig/overrides/GNOME.main.wrap")"
+if [ "$fontconfig_unstable" != "main" ]; then
+  echo "fontconfig GNOME.main overlay must track main, not $fontconfig_unstable" >&2
   exit 1
 fi
 

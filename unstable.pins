@@ -17,6 +17,15 @@
       "resolved": "3e9035e505c675dcbfcf2e4bdaae69b1313b1d5b",
       "inputs": "d301737a05f02396a188171d3fe07b5337a02315f444c28f5c9f08099c51fd53",
       "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261119/fontconfig-x86-v31-snapshot.pixie"
+    },
+    {
+      "abi": "arm64-v8a",
+      "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
+      "name": "pango",
+      "track": "1.90",
+      "resolved": "pango-hash",
+      "inputs": "pango-in",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261108/pango-arm-v31-unstable.pixie"
     }
   ]
 }

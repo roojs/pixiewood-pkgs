@@ -7,6 +7,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=gtk-target.sh
 source "$ROOT/scripts/gtk-target.sh"
+# shellcheck source=package-recipe.sh
+source "$ROOT/scripts/package-recipe.sh"
 # shellcheck source=pixie-common.sh
 source "$ROOT/scripts/pixie-common.sh"
 # shellcheck source=packaged-deps.sh
@@ -114,8 +116,8 @@ else
 fi
 for dep_dir in "${package_dirs[@]}"; do
   dep="$(basename "$dep_dir")"
-  if [ -f "$dep_dir/$dep.wrap" ]; then
-    cp -a "$dep_dir/$dep.wrap" "$WORK/subprojects/"
+  if wrap_src="$(package_recipe_wrap "$ROOT" "$dep" "$GTK_TARGET" 2>/dev/null)"; then
+    cp -a "$wrap_src" "$WORK/subprojects/$dep.wrap"
   fi
   if [ -d "$dep_dir/packagefiles" ]; then
     cp -a "$dep_dir/packagefiles/." "$WORK/subprojects/packagefiles/"
@@ -169,14 +171,17 @@ if [ "$build_gtk" -eq 1 ]; then
       exit 1
     fi
   fi
+  mkdir -p "$WORK/subprojects/gtk/subprojects"
   for pin in "$ROOT/packages/gtk/"*.wrap.pin; do
     [ -f "$pin" ] || continue
     base="$(basename "$pin" .pin)"
     if [ -f "$WORK/subprojects/$base" ]; then
       continue
     fi
-    mkdir -p "$WORK/subprojects/gtk/subprojects"
-    cp -a "$pin" "$WORK/subprojects/gtk/subprojects/$base"
+    pkg_base="${base%.wrap}"
+    src="$(package_gtk_wrap_pin "$ROOT" "$pkg_base" "$GTK_TARGET" 2>/dev/null || true)"
+    [ -n "$src" ] || src="$pin"
+    cp -a "$src" "$WORK/subprojects/gtk/subprojects/$base"
   done
 fi
 
@@ -230,14 +235,15 @@ if [ "$build_gtk" -eq 1 ]; then
   for pin in "$ROOT/packages/gtk/"*.wrap.pin; do
     [ -f "$pin" ] || continue
     base="$(basename "$pin" .pin)"
-    if [ ! -f "$WORK/subprojects/gtk/subprojects/$base" ]; then
+    nested_wrap="$WORK/subprojects/gtk/subprojects/$base"
+    if [ ! -f "$nested_wrap" ]; then
       continue
     fi
-    dir="$(field "$pin" directory)"
-    url="$(field "$pin" url)"
-    rev="$(field "$pin" revision)"
+    dir="$(field "$nested_wrap" directory)"
+    url="$(field "$nested_wrap" url)"
+    rev="$(field "$nested_wrap" revision)"
     ensure_git_checkout "$WORK/subprojects/$dir" "$url" "$rev"
-    apply_wrap_diff "$pin" "$WORK/subprojects/$dir"
+    apply_wrap_diff "$nested_wrap" "$WORK/subprojects/$dir"
     nested="$WORK/subprojects/gtk/subprojects/$dir"
     if [ ! -e "$nested" ]; then
       ln -s "../../$dir" "$nested"

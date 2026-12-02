@@ -20,6 +20,7 @@ through=""
 out=""
 cache=""
 pins=""
+unstable_lane=0
 dry=0
 check=""
 package_name=""
@@ -40,7 +41,7 @@ while [ "$#" -gt 0 ]; do
     --through) through=$2; shift 2 ;;
     --cache) cache=$2; shift 2 ;;
     --pins) pins=$2; shift 2 ;;
-    --unstable) pins="$ROOT/unstable.pins"; shift ;;
+    --unstable) pins="$ROOT/unstable.pins"; unstable_lane=1; shift ;;
     --out) out=$2; shift 2 ;;
     --dry-run) dry=1; shift ;;
     --check) check=$2; shift 2 ;;
@@ -162,6 +163,10 @@ if [ -z "$out" ]; then
 fi
 if [ -z "$pins" ]; then
   pins="$ROOT/release.pins"
+fi
+if [ "${PROVE_UNSTABLE_LANE:-0}" = 1 ]; then
+  pins="$ROOT/unstable.pins"
+  unstable_lane=1
 fi
 
 declare -A order_at=()
@@ -317,15 +322,20 @@ for name in "${names[@]}"; do
       fi
     fi
     if [ "$publish_this" -eq 1 ]; then
-      "$ROOT/scripts/publish-package.sh" \
-        --name "$name" \
-        --tarball "$tarball" \
-        --arch "$arch" \
-        --gtk "$gtk" \
-        --track "${track_of[$name]:-}" \
-        --resolved "${resolved_of[$name]:-}" \
-        --inputs "${inputs_of[$name]:-}" \
+      pub_args=(
+        --name "$name"
+        --tarball "$tarball"
+        --arch "$arch"
+        --gtk "$gtk"
+        --track "${track_of[$name]:-}"
+        --resolved "${resolved_of[$name]:-}"
+        --inputs "${inputs_of[$name]:-}"
         --created "${PROVE_CREATED:-}"
+      )
+      if [ "$unstable_lane" -eq 1 ]; then
+        pub_args+=(--unstable-lane)
+      fi
+      "$ROOT/scripts/publish-package.sh" "${pub_args[@]}"
     fi
   fi
   proved+=("$name")
