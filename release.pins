@@ -22,10 +22,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "sqlite3",
-      "track": "sqlite-amalgamation-3540100.zip",
-      "resolved": "0a9c8e34352dad46006aa82836d5383bff9dc6bc9ce5a60553c05aa30e6ad1f9",
-      "inputs": "a4478a3ab2a7b8fb0a1d5b7924639ea665d2a6ca2be405d8346f3b5ff8c3cf16",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261202/sqlite3-arm-v31-3540100.pixie"
+      "track": "sqlite-amalgamation-3550000.zip",
+      "resolved": "c3408626159420e3096ff78825648787eb92e3e1250ecbae1ea096cfeb1fd782",
+      "inputs": "44d55496366043f8d97a3530ddfe49122db049cf49416ebf1bd56317b0df0a42",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261220/sqlite3-arm-v31-3550000.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -49,10 +49,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "glib",
-      "track": "2.91.0",
-      "resolved": "2641aecc10f9686b0711465b1198e79d56317b18",
-      "inputs": "e6fe1263c76a815f963bf309b1057f14738886901ad09642f756b9b2a0b73e06",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261202/glib-arm-v31-2.91.0.pixie"
+      "track": "2.91.1",
+      "resolved": "d4fbf728ceb9d938724377aa4ddd0fefb949ec83",
+      "inputs": "d316962708535ca505ff7bef66571a40599a3221753bfa46fdda64e44f0902fa",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261220/glib-arm-v31-2.91.1.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -112,10 +112,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "pango",
-      "track": "1.58.2",
-      "resolved": "d360f14004e4a4824f2352f6e2722016f9a51dd6",
-      "inputs": "f0b4bbf8bfe008d1bd548cd8404235f36643a791bf82f5f1355d3f8047500db3",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261202/pango-arm-v31-1.58.2.pixie"
+      "track": "1.59.0",
+      "resolved": "a9c6ec8cdd188a2cfecd7f2144fb0b4e6c02425e",
+      "inputs": "0e42afac99cc20c4de6e7240a5b3251d4b7cb5f1e3429738677b30a1ccc44e04",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261220/pango-arm-v31-1.59.0.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -168,8 +168,8 @@
       "name": "gtk",
       "track": "ae709f962a51f9108a1e6381bcfbd05bbaecc840",
       "resolved": "ae709f962a51f9108a1e6381bcfbd05bbaecc840",
-      "inputs": "10793b2a7022cd6a894ff3f5c48eb6c4e60555a4725ec93415e9dea2f08f4935",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261201/gtk-arm-v31-4.24.1.pixie"
+      "inputs": "6f0bd0aa6452762ba7307d35535c04d9e5c8a92786d3783143d8a6bc691e513a",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261220/gtk-arm-v31-4.24.1.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -319,10 +319,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "freerdp",
-      "track": "freerdp-3.34.0.tar.gz",
-      "resolved": "f76bf5dd164b8ed12b6be1763aec5355614d6424aeeefc26812b869c5734b080",
-      "inputs": "81cde43378881d5d3d0d6017feef0519aa2366772e80483e2c85035754c04494",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261202/freerdp-arm-v31-3.34.0.pixie"
+      "track": "freerdp-3.35.0.tar.gz",
+      "resolved": "573106e98d0a5cc74d7321ac0966bc0a73a5e02f2c0acca72a2de30fbe39acb8",
+      "inputs": "ad8cea93a166d18bd24270aac3353df8b22132618abfc74d913ac33391e6ec48",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261220/freerdp-arm-v31-3.35.0.pixie"
     },
     {
       "abi": "arm64-v8a",
@@ -346,10 +346,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "fontconfig",
-      "track": "2.18.1",
-      "resolved": "d87ec67db56518e9e9c36ff38f151dfc9b728b2e",
-      "inputs": "1cbc91d8c65867ccb2887838b927c19a6a814f62229ae7959dcbc45019e18f6b",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261202/fontconfig-arm-v31-2.18.1.pixie"
+      "track": "2.18.4",
+      "resolved": "fbe1d59967aabb7b05e785c7a86704a1ece8fa6f",
+      "inputs": "95b2b03205b885f7e1c25b5aec0e7f63a989a483e84ee0d427b559c37590cd61",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261220/fontconfig-arm-v31-2.18.4.pixie"
     }
   ]
 }
