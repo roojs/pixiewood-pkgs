@@ -1,0 +1,21 @@
+diff --git a/pango/pango-font-face.c b/pango/pango-font-face.c
+--- a/pango/pango-font-face.c
++++ b/pango/pango-font-face.c
+@@ -23,7 +23,7 @@
+ #include "pango-font-face-private.h"
+ #include "pango-font-family.h"
+ 
+-#ifdef __linux__
++#if defined(__linux__) && !defined(__ANDROID__)
+ #include <execinfo.h>
+ 
+ static inline char *
+@@ -283,7 +283,7 @@ pango_font_face_create_font (PangoFontFace              *face,
+   if (!PANGO_IS_FONT_FACE (face))
+     {
+       char *s = pango_font_description_to_string (desc);
+-#ifdef __linux__
++#if defined(__linux__) && !defined(__ANDROID__)
+       char *bs = get_backtrace ();
+ #else
+       char *bs = g_strdup ("");

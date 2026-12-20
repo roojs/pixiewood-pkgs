@@ -19,7 +19,7 @@
 | When it updates | Manual **Stable release** when you change a stable pin | Manual **Unstable release** when you refresh unstable rows |
 | Automation | None (pinned; no daily monitor) | None planned |
 
-**Fetching for an IME / gtk-`main` build:** use **`release.pins`** for almost every library. For each name you have on unstable (today: **fontconfig**), take that row from **`unstable.pins`** instead.
+**Fetching for an IME / gtk-`main` build:** use **`release.pins`** for almost every library. Override from **`unstable.pins`** only for names you need ahead of stable (e.g. **pango** on `GNOME.main`, **fontconfig** `@ main` if you need HEAD fontconfig).
 
 **Asset names:** new unstable publishes use `*-unstable.pixie`. Older rows may still say `-snapshot.pixie` until you republish.
 
@@ -30,49 +30,93 @@
 - Two lists: stable + unstable (not “snapshot”).
 - Unstable does **not** include gtk or packages after gtk on the build order.
 - **Stable release** and **Unstable release** workflows only — **no Monitor upstreams**, no cron.
-- Grow the unstable list **as far as gtk HEAD needs** — no fixed package checklist signed in advance.
-- Stable wraps stay pinned; add unstable versions when dogfooding shows a gap.
+- **Wall-first:** align **pre-gtk unstable recipes** to gtk HEAD in one go, prove **through `graphene`**, then **fix what breaks** — not “one library per gtk configure failure.”
+- Stable wraps on `main` stay pinned; unstable uses **overlays** (`GNOME.main` / IME), not edits to stable `*.wrap`.
 
 ---
 
 ## Starting point (today)
 
 - **`release.pins`:** full stable stack (gtk `ae709f…`, Pango 1.58.2, etc.).
-- **`unstable.pins`:** **fontconfig** @ `main` (both ABIs).
+- **`release.pins`:** **fontconfig** @ **2.16.2** (stable); **`unstable.pins`:** **fontconfig** @ `main` for `GNOME.main` only.
 - **`packages/gtk/targets`:** `gnome` (stable) + **`GNOME.main`** (context for unstable prove).
-- **Infra:** `unstable.pins`, Stable/Unstable release workflows — **ensure this is on `main` on GitHub** (commit/push if still only local).
+- **Renames/workflows on `main`:** second pin file, Stable/Unstable release buttons, fetch helper — **not** gtk-ahead versions.
+
+---
+
+## Honest status — infra ≠ product
+
+**Phase A was wiring** (two lists, workflow names, pages, `fetch-unstable-sysroot.sh`). Ticking that off does **not** mean gtk @ `main` has matching glib/pango/cairo. A green **Unstable release** today still:
+
+- Builds whatever **`packages/*/*.wrap`** says (e.g. Pango **1.58.2**), not what gtk `main`’s subprojects ask for.
+- Publishes versioned tarballs to **`release.pins`**; only branch tracks like fontconfig `@ main` land on **`unstable.pins`**.
+- Does **not** apply per-target recipe patches/overlays (none shipped yet).
+
+**The real work** — what you were expecting — is **engineering + dogfood**, not another manual workflow click:
+
+| Still to build | Why it matters |
+|----------------|----------------|
+| **Unstable prove/publish semantics** | Unstable workflow: `--unstable` pins, `publish-package --unstable`, **do not** commit **`release.pins`** from that job. |
+| **Recipes without forking stable** | Per-`GTK_TARGET` wrap overrides (patches, alternate `*.wrap` for `GNOME.main` / IME) so stable `pango.wrap` stays **1.58.2** while unstable proves newer pango. |
+| **Optional: gtk subproject hint** | Resolve target revisions from gtk checkout when proving unstable (bigger; may follow overrides). |
+| **Fetch merge** | `current-pins.sh` / consumers: stable default, **named** unstable overrides (not “release wins on overlap”). |
+| **Gtk configure check** | After a green unstable prove through graphene: configure gtk @ `main` / IME; remaining gaps = overlay tweaks, not stable bumps. |
+
+Until the first two rows exist, **Unstable release is a mislabel** — it’s “re-prove pinned recipes in GNOME.main context,” not “bump stack for gtk HEAD.”
+
+---
+
+## Strategy — wall first, peel back failures
+
+**Not the default:** gtk configure → add **one** name to unstable → repeat. That’s slow and duplicates work.
+
+**Default:**
+
+1. **Seed unstable recipes in bulk** for `GTK_TARGET=GNOME.main` (and IME when needed): copy revisions from **gtk `main` subprojects** where they exist; use **`main`** / upstream head for the rest of the moving GNOME stack; leave boring tarballs (openssl, etc.) on stable versions until a prove line says otherwise.
+2. **One prove** through **`graphene`** with unstable publish semantics (**A½**).
+3. **First build failure** in `build-order.txt` → fix overlay/patch → re-run **full** prove (or from that package forward once tooling allows). Repeat until pre-gtk is green.
+4. **Dogfood gtk** in your tree; if meson still complains, adjust overlays — still without touching stable pins.
+
+Prove walks build order **sequentially**, so you only see the **first** break each run. That’s fine: you still **planned** the whole wall up front; you’re not **growing** `unstable.pins` one guess at a time from gtk.
+
+**Optional later:** continue-on-error prove to collect **all** failures in one CI job (nice-to-have, not required for wall-first).
 
 ---
 
 ## Plan — phases
 
-### Phase A — Infrastructure on `main`
+### Phase A — Plumbing on `main` (done when merged)
 
-- [ ] Commit and push: `unstable.pins`, workflow rename (**Stable release** / **Unstable release**), remove **Monitor upstreams**, script/index renames.
-- [ ] Confirm GitHub **Actions** show **Stable release** and **Unstable release** (manual only).
+- [x] `unstable.pins`, Stable/Unstable workflows, monitor removed, script renames, pins page.
+- [ ] Treat **Unstable release success** as **not** completing gtk-ahead (see table above).
 
-### Phase B — Prove the loop (one package)
+### Phase A½ — Make unstable mean what we said (engineering)
 
-- [ ] In your **gtk** tree @ `main` or IME: fetch **stable** + **unstable fontconfig**; try configure.
-- [ ] Note the **first** missing/wrong library (common next: **glib**, **cairo**, **pango**).
-- [ ] Run **Unstable release** (or local prove) for that package with **`GTK_TARGET=GNOME.main`**, through at least that name; publish to **`unstable.pins`**.
-- [ ] Republish **fontconfig** when convenient so URLs use **`-unstable.pixie`**.
+- [x] Wire **Unstable release** → `prove-package.sh --unstable`, `publish-package.sh --unstable-lane`, `PIN_COMMIT_SKIP_RELEASE` (no **`release.pins`** from unstable CI).
+- [x] **Target overlays:** `packages/<pkg>/overrides/<GTK_TARGET>.wrap`, `packages/gtk/overrides/<GTK_TARGET>/*.wrap.pin` via `scripts/package-recipe.sh`.
+- [x] **Pango @ 1.90** for `GNOME.main` (Android patches restored under `packages/pango/packagefiles/`).
+- [ ] **Bulk seed** remaining pre-gtk overlays from gtk `main` subprojects (wall prove).
+- [x] Tests: `test-package-recipe.sh`, unstable-lane publish in `test-publish-package.sh`.
 
-**Unstable release (GitHub):** workflow **Unstable release** — `arch`, `gtk` default **`GNOME.main`**, `through` default **`graphene`** (must not include gtk).
+### Phase B — Wall prove (pre-gtk)
 
-### Phase C — Push the barrier to gtk
+After **A½**:
 
-Repeat Phase B until gtk @ HEAD configures against:
+- [ ] Land **GNOME.main** overlay set for **openssl → graphene** (aggressive / HEAD-aligned, not incremental stable drift).
+- [ ] Run full unstable prove (`through=graphene`, both arches when ready); publish rows to **`unstable.pins`** only.
+- [ ] On failure: fix the **first** red package in build order, re-run wall prove until green through graphene.
+- [ ] Fetch merged sysroot; **configure gtk @ `main`** (and IME when relevant). Fix overlays for meson gaps — not stable pins.
 
-**Order reference** (`build-order.txt`, stop before `gtk`):
+**Unstable release (GitHub):** same as wall prove after **A½** — `gtk=GNOME.main`, `through=graphene`.
 
-`openssl` → `libxml2` → … → `fontconfig` → `glib` → … → `cairo` → `harfbuzz` → `pango` → … → `gdk-pixbuf` → `libepoxy` → **`graphene`**
+**Build order** (stop before `gtk`):
+
+`openssl` → … → `fontconfig` → `glib` → … → `pango` → … → **`graphene`**
 
 Rules:
 
-- Add a library to **`unstable.pins`** only when HEAD gtk (or IME gtk) needs a newer build than stable provides.
-- Do **not** add **gtk** to `unstable.pins`.
-- Low-churn tarballs (`openssl`, `libpng`, …) can stay **stable-only** until a failure says otherwise.
+- **`unstable.pins`** gets **every** package the wall prove published; no gtk row.
+- Tarballs that prove unchanged vs stable can **omit** from unstable list later if fetch merge is “unstable overrides by name only” — but the wall run still **tries** the HEAD recipes first.
 
 ### Phase D — IME branch
 
@@ -98,7 +142,7 @@ Same list as `GNOME.main` where versions align; use **`Knowles.android-ime`** as
 
 1. Am I only trying to fix **pre-gtk** deps, not build gtk here?
 2. Did I leave **stable** wraps and **`release.pins`** gtk/pango pins alone?
-3. Am I adding libraries to **`unstable.pins`** because **HEAD gtk failed**, not on a guess?
+3. Am I using **unstable overlays** for gtk HEAD, not editing stable wraps / **`release.pins`** gtk stack?
 4. Am I running **Unstable release** by hand, not expecting a nightly job?
 5. For fetch: stable everywhere except the **names** I list from unstable?
 
@@ -107,11 +151,9 @@ Same list as `GNOME.main` where versions align; use **`Knowles.android-ime`** as
 ## Related commands (local)
 
 ```bash
-# Prove one package toward unstable list (example)
-GTK_TARGET=GNOME.main scripts/prove-package.sh --arch aarch64 --gtk GNOME.main --through fontconfig
-
-# Full pre-gtk unstable pass (long) — after infra on main
-# Use GitHub: Actions → Unstable release
+# Wall prove (unstable lane; publishes *-unstable.pixie → unstable.pins only)
+PROVE_PUBLISH=1 GTK_TARGET=GNOME.main \
+  scripts/prove-package.sh --unstable --arch aarch64 --gtk GNOME.main --through graphene
 
 # Fetch pre-gtk sysroot (stable release.pins + unstable overrides; no gtk pixie)
 scripts/fetch-unstable-sysroot.sh --dest /path/to/sysroot --abi arm64-v8a

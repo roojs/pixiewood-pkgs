@@ -1,0 +1,15 @@
+[wrap-git]
+directory = pango
+url = https://gitlab.gnome.org/GNOME/pango.git
+push-url = ssh://git@ssh.gitlab.gnome.org:GNOME/pango.git
+# Nested pin when building gtk @ GNOME.main — matches packages/pango/overrides/GNOME.main.wrap.
+revision = 1.90
+depth = 1
+diff_files = pango/android-no-backtrace.patch,pango/android-fontconfig.patch
+
+[provide]
+pango = libpango_dep
+pangoft2 = libpango_dep
+pangoxft = libpango_dep
+pangowin32 = libpango_dep
+pangocairo = libpango_dep

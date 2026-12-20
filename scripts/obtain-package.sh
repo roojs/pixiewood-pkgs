@@ -9,6 +9,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # shellcheck source=gtk-target.sh
 source "$ROOT/scripts/gtk-target.sh"
+# shellcheck source=package-recipe.sh
+source "$ROOT/scripts/package-recipe.sh"
 # shellcheck source=pins.sh
 source "$ROOT/scripts/pins.sh"
 # shellcheck source=upstream-index.sh
@@ -40,17 +42,20 @@ obtain_shared_recipe_paths() {
     "$ROOT/scripts/vapi-stage.sh" \
     "$ROOT/scripts/pixie-tree.sh" \
     "$ROOT/scripts/gtk-target.sh" \
+    "$ROOT/scripts/package-recipe.sh" \
     "$ROOT/scripts/build-changed.sh"
 }
 
 # Files that change the bytes of this package.
 obtain_recipe_paths() {
-  local name=$1 wrap
+  local name=$1 gtk_target=${2:-}
   obtain_shared_recipe_paths
   printf '%s\n' "$ROOT/packages/$name"
-  wrap="$ROOT/packages/$name/$name.wrap"
   if [ "$name" = gtk ]; then
     printf '%s\n' "$ROOT/scripts/gtk-part.sh"
+  fi
+  if [ -n "$gtk_target" ] && package_recipe_has_override "$ROOT" "$name" "$gtk_target"; then
+    printf '%s\n' "$ROOT/packages/$name/overrides/${gtk_target}.wrap"
   fi
 }
 
@@ -66,7 +71,7 @@ obtain_pin_commit() {
 }
 
 obtain_pin_current() {
-  local name=$1 pin_resolved=$2 pin_inputs=$3 current_resolved=$4 current_inputs=$5 pins=$6
+  local name=$1 pin_resolved=$2 pin_inputs=$3 current_resolved=$4 current_inputs=$5 pins=$6 gtk=${7:-}
   local commit path
   if [ -n "$current_resolved" ] && [ "$pin_resolved" != "$current_resolved" ]; then
     return 1
@@ -83,7 +88,7 @@ obtain_pin_current() {
     if ! git -C "$ROOT" diff --quiet "$commit" HEAD -- "$path"; then
       return 1
     fi
-  done < <(obtain_recipe_paths "$name")
+  done < <(obtain_recipe_paths "$name" "$gtk")
   return 0
 }
 
@@ -100,8 +105,10 @@ obtain_cache_path() {
 
 # Print "pin URL", "cache PATH", or "build".
 obtain_wrap_track() {
-  local name=$1 wrap
-  wrap="$ROOT/packages/$name/$name.wrap"
+  local name=$1 gtk_target=${2:-} wrap
+  if ! wrap="$(package_recipe_wrap "$ROOT" "$name" "$gtk_target" 2>/dev/null)"; then
+    return 0
+  fi
   [ -f "$wrap" ] || return 0
   if grep -q '^\[wrap-git\]' "$wrap"; then
     wrap_field "$wrap" revision
@@ -118,7 +125,7 @@ obtain_decide() {
   if fields="$(obtain_pin_fields "$pins" "$abi" "$label" "$name")"; then
     IFS=$'\t' read -r pin_track pin_resolved pin_inputs pin_url <<< "$fields"
     pin_label="$(package_track_label "$pin_track")"
-    cur_track="$(obtain_wrap_track "$name")"
+    cur_track="$(obtain_wrap_track "$name" "$gtk")"
     cur_label="$(package_track_label "$cur_track")"
     pin_commit="$(obtain_pin_commit "$pins")"
     if [ "$cur_label" != unstable ] && [ "$pin_label" = "$cur_label" ]; then
@@ -132,7 +139,7 @@ obtain_decide() {
       fi
       if [ -n "$current_inputs" ] && [ "$pin_inputs" != "$current_inputs" ]; then
         :
-      elif obtain_pin_current "$name" "$pin_resolved" "$pin_inputs" "$current_resolved" "$current_inputs" "$pins"; then
+      elif obtain_pin_current "$name" "$pin_resolved" "$pin_inputs" "$current_resolved" "$current_inputs" "$pins" "$gtk"; then
         printf 'pin\t%s\n' "$pin_url"
         return 0
       fi
@@ -143,7 +150,7 @@ obtain_decide() {
       return 0
     fi
     if [ "$cur_label" = unstable ] || [ -z "$cur_track" ]; then
-      if obtain_pin_current "$name" "$pin_resolved" "$pin_inputs" "$current_resolved" "$current_inputs" "$pins"; then
+      if obtain_pin_current "$name" "$pin_resolved" "$pin_inputs" "$current_resolved" "$current_inputs" "$pins" "$gtk"; then
         printf 'pin\t%s\n' "$pin_url"
         return 0
       fi
