@@ -1,8 +1,8 @@
 [wrap-file]
-directory = freerdp-3.34.0
-source_url = https://github.com/FreeRDP/FreeRDP/releases/download/3.34.0/freerdp-3.34.0.tar.gz
-source_filename = freerdp-3.34.0.tar.gz
-source_hash = f76bf5dd164b8ed12b6be1763aec5355614d6424aeeefc26812b869c5734b080
+directory = freerdp-3.35.0
+source_url = https://github.com/FreeRDP/FreeRDP/releases/download/3.35.0/freerdp-3.35.0.tar.gz
+source_filename = freerdp-3.35.0.tar.gz
+source_hash = 573106e98d0a5cc74d7321ac0966bc0a73a5e02f2c0acca72a2de30fbe39acb8
 patch_directory = freerdp
 # jni-vm.patch: the GTK loader does not run JNI_OnLoad, so jniVm stays null.
 # String conversion has to finish in plain C instead of asserting.
