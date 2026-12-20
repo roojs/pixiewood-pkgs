@@ -83,7 +83,9 @@ grep -q 'PROVE_PUBLISH' "$ROOT/scripts/prove-package.sh"
 grep -q 'PROVE_PUBLISH' "$ROOT/.github/workflows/stable-release.yml"
 grep -q 'contents: write' "$ROOT/.github/workflows/stable-release.yml"
 grep -q 'PROVE_PUBLISH' "$ROOT/.github/workflows/unstable-release.yml"
-[ ! -f "$ROOT/.github/workflows/monitor-upstreams.yml" ]
+[ -f "$ROOT/.github/workflows/monitor-upstreams.yml" ]
+grep -q 'cron: "17 6 \* \* \*"' "$ROOT/.github/workflows/monitor-upstreams.yml"
+grep -q 'scripts/update-wraps.sh' "$ROOT/.github/workflows/monitor-upstreams.yml"
 
 hdr="$tmp/headers"
 mkdir -p "$hdr/generated" "$hdr/upstream" "$hdr/dest"

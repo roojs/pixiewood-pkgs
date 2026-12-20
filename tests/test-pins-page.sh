@@ -114,7 +114,8 @@ grep -q 'deploy-pages' "$ROOT/.github/workflows/stable-release.yml"
 grep -q 'pins-page.sh fetch' "$ROOT/.github/workflows/unstable-release.yml"
 grep -q 'pins-page.sh stage' "$ROOT/.github/workflows/unstable-release.yml"
 grep -q 'deploy-pages' "$ROOT/.github/workflows/unstable-release.yml"
-[ ! -f "$ROOT/.github/workflows/monitor-upstreams.yml" ]
+[ -f "$ROOT/.github/workflows/monitor-upstreams.yml" ]
+grep -q 'scripts/update-wraps.sh' "$ROOT/.github/workflows/monitor-upstreams.yml"
 [ ! -f "$ROOT/.github/workflows/prove-package.yml" ]
 
 echo "pins page: ok"

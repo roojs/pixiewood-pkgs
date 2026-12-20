@@ -8,7 +8,7 @@ The point is two pin lists.
 
 **Unstable** is the pre-**gtk** dependency lane (through `gdk-pixbuf` / `graphene` in `build-order.txt`): moving upstream where needed so **your gtk branch** can build — **not** gtk or gdk pixies from this repo. Package list: **`unstable.pins`** (manual **Unstable release** on GitHub Actions). Plan: [docs/plans/unstable.md](docs/plans/unstable.md).
 
-The wrap in `packages/` is the upstream source the next build compiles. **Stable release** (manual) rebuilds the pinned stack and updates `release.pins`. **Unstable release** (manual) updates `unstable.pins` for pre-gtk moving-head packages. The table on the project page is those published files.
+The wrap in `packages/` is the upstream source the next build compiles. **Monitor upstreams** runs daily: wraps move forward to newer releases, and further forward when a GTK target requires a newer library. A wrap never moves down. **Stable release** (manual) rebuilds the pinned stack and updates `release.pins`. **Unstable release** (manual) updates `unstable.pins` for pre-gtk moving-head packages. The table on the project page is those published files.
 
 Publishing either list can fail. Each list keeps the highest version that builds. A pin names a `.pixie` file that is on the release.
 
@@ -25,7 +25,7 @@ scripts/install-sdk.sh
 scripts/build-pixie.sh --only gtk --arch aarch64
 ```
 
-GitHub Actions: **Stable release** and **Unstable release** (both manual). A dependency set is unpacked with `pixie-pkg fetch` from `release.pins` and/or `unstable.pins`.
+GitHub Actions: **Monitor upstreams** (daily), **Stable release** and **Unstable release** (both manual). A dependency set is unpacked with `pixie-pkg fetch` from `release.pins` and/or `unstable.pins`.
 
 ## Tests
 

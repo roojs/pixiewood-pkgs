@@ -2,12 +2,10 @@
 directory = pango
 url = https://gitlab.gnome.org/GNOME/pango.git
 push-url = ssh://git@ssh.gitlab.gnome.org:GNOME/pango.git
-# Nested pin for GTK: must match packages/pango/pango.wrap (1.58.2), not the
-# revision in upstream GTK's subprojects/pango.wrap when that tracks Pango 2.
-# Keeps this distro on the proved 1.58.2 pixie and gtk-android-builder stack.
+# Nested pin for GTK: must match packages/pango/pango.wrap (1.59.0).
 # This file stays *.wrap.pin so it is not a second top-level wrap next to the
 # pango package.
-revision = 1.58.2
+revision = 1.59.0
 depth = 1
 
 [provide]

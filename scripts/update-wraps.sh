@@ -1,10 +1,14 @@
 #!/usr/bin/env bash
 # Move each wrap to the newest release on its version line.
 # A branch name or a commit stays as written. The next build publishes the new source.
+# If a GTK target requires a newer library than the wrap, the wrap moves forward
+# to a release that meets that requirement. A wrap never moves down.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PACKAGES_DIR="${PACKAGES_DIR:-$ROOT/packages}"
+# shellcheck source=gtk-target.sh
+source "$ROOT/scripts/gtk-target.sh"
 
 version_core() {
   local tag=$1 core prefix
@@ -27,6 +31,25 @@ version_gt() {
   [ "$left" = "$right" ] && return 1
   first="$(printf '%s\n%s\n' "$left" "$right" | sort -V | head -n1)"
   [ "$first" = "$right" ]
+}
+
+version_ge() {
+  local left=$1 right=$2
+  [ "$left" = "$right" ] && return 0
+  version_gt "$left" "$right"
+}
+
+version_max() {
+  local left=$1 right=$2
+  if [ -z "$left" ]; then
+    printf '%s\n' "$right"
+    return 0
+  fi
+  if [ -z "$right" ] || version_ge "$left" "$right"; then
+    printf '%s\n' "$left"
+    return 0
+  fi
+  printf '%s\n' "$right"
 }
 
 same_series() {
@@ -440,12 +463,186 @@ update_wrap() {
   fi
 }
 
+# GTK meson names mapped onto packages in this repository.
+gtk_req_package() {
+  case "$1" in
+    glib) printf 'glib\n' ;;
+    pango) printf 'pango\n' ;;
+    harfbuzz) printf 'harfbuzz\n' ;;
+    fribidi) printf 'fribidi\n' ;;
+    cairo) printf 'cairo\n' ;;
+    gdk_pixbuf) printf 'gdk-pixbuf\n' ;;
+    graphene) printf 'graphene\n' ;;
+    epoxy) printf 'libepoxy\n' ;;
+  esac
+}
+
+meson_req_version() {
+  local file=$1 prefix=$2 major minor explicit formatted=""
+  major="$(sed -n "s/^${prefix}_major_req[[:space:]]*=[[:space:]]*//p" "$file" | head -n1 | tr -d '[:space:]')"
+  minor="$(sed -n "s/^${prefix}_minor_req[[:space:]]*=[[:space:]]*//p" "$file" | head -n1 | tr -d '[:space:]')"
+  explicit="$(sed -n "s/^${prefix}_req[[:space:]]*=[[:space:]]*'>=[[:space:]]*\([^']*\)'.*/\1/p" "$file" | head -n1 | tr -d '[:space:]')"
+  if [ -n "$major" ] && [ -n "$minor" ] && [[ "$major" =~ ^[0-9]+$ ]] && [[ "$minor" =~ ^[0-9]+$ ]]; then
+    formatted="${major}.${minor}"
+  fi
+  if [ -n "$explicit" ] && version_core "$explicit" >/dev/null; then
+    formatted="$(version_max "$formatted" "$(version_core "$explicit")")"
+  fi
+  printf '%s\n' "$formatted"
+}
+
+gtk_meson_url() {
+  local url=$1 rev=$2 base owner repo
+  base="${url%.git}"
+  case "$base" in
+    https://gitlab.gnome.org/*)
+      printf '%s/-/raw/%s/meson.build\n' "$base" "$rev"
+      return 0
+      ;;
+    https://github.com/*)
+      owner="$(printf '%s\n' "$base" | sed -n 's|https://github.com/\([^/]*\)/\([^/]*\)$|\1|p')"
+      repo="$(printf '%s\n' "$base" | sed -n 's|https://github.com/\([^/]*\)/\([^/]*\)$|\2|p')"
+      [ -n "$owner" ] && [ -n "$repo" ] || return 1
+      printf 'https://raw.githubusercontent.com/%s/%s/%s/meson.build\n' "$owner" "$repo" "$rev"
+      return 0
+      ;;
+  esac
+  return 1
+}
+
+fetch_gtk_meson() {
+  local url=$1 rev=$2 dest=$3 raw
+  if [ -n "${GTK_REQUIRE_MESON:-}" ]; then
+    cp "$GTK_REQUIRE_MESON" "$dest"
+    return 0
+  fi
+  raw="$(gtk_meson_url "$url" "$rev")" || return 1
+  fetch_to "$raw" "$dest"
+}
+
+# Newest tag that is at least the GTK requirement and newer than the wrap.
+pick_forward() {
+  local current=$1 required=$2 file=$3 cand core cur_core best best_core rank best_rank
+  cur_core="$(version_core "$current")" || return 0
+  best=""
+  best_core=""
+  best_rank=9
+  while IFS= read -r cand || [ -n "$cand" ]; do
+    [ -n "$cand" ] || continue
+    core="$(version_core "$cand")" || continue
+    version_ge "$core" "$required" || continue
+    version_gt "$core" "$cur_core" || continue
+    rank="$(style_rank "$current" "$cand")"
+    if [ -z "$best" ] || version_gt "$core" "$best_core" || { [ "$core" = "$best_core" ] && [ "$rank" -lt "$best_rank" ]; }; then
+      best=$cand
+      best_core=$core
+      best_rank=$rank
+    fi
+  done < "$file"
+  printf '%s\n' "$best"
+}
+
+wrap_for_package() {
+  local name=$1
+  if [ -f "$PACKAGES_DIR/$name/$name.wrap" ]; then
+    printf '%s\n' "$PACKAGES_DIR/$name/$name.wrap"
+    return 0
+  fi
+  return 1
+}
+
+bump_wrap_forward() {
+  local wrap=$1 required=$2 rev url tags chosen next current
+  [ -f "$wrap" ] || return 0
+  grep -q '^\[wrap-git\]' "$wrap" || return 0
+  rev="$(wrap_field "$wrap" revision)"
+  if revision_is_fixed "$rev"; then
+    return 0
+  fi
+  current="$(version_core "$rev")" || return 0
+  version_ge "$current" "$required" && return 0
+  url="$(wrap_field "$wrap" url)"
+  [ -n "$url" ] || return 0
+  tags="$(mktemp)"
+  next="$(mktemp)"
+  git_tags "$url" "$tags"
+  chosen=""
+  while true; do
+    chosen="$(pick_forward "$rev" "$required" "$tags")"
+    [ -n "$chosen" ] || break
+    if tag_is_newer "$url" "$rev" "$chosen"; then
+      break
+    fi
+    echo "$wrap: skipping $chosen; its commit is older than $rev" >&2
+    grep -vxF "$chosen" "$tags" > "$next" || true
+    mv "$next" "$tags"
+    chosen=""
+  done
+  rm -f "$tags" "$next"
+  [ -n "$chosen" ] || return 0
+  set_field "$wrap" revision "$chosen"
+  echo "$wrap: $rev -> $chosen (GTK requires >= $required)"
+}
+
+bump_package_forward() {
+  local name=$1 required=$2 wrap pin
+  wrap="$(wrap_for_package "$name")" || return 0
+  bump_wrap_forward "$wrap" "$required"
+  pin="$PACKAGES_DIR/gtk/${name}.wrap.pin"
+  if [ -f "$pin" ]; then
+    bump_wrap_forward "$pin" "$required"
+  fi
+}
+
+collect_gtk_requires() {
+  local targets=$1 out=$2 name url rev patch meson prefix package required current
+  : > "$out"
+  [ -f "$targets" ] || return 0
+  while IFS= read -r name || [ -n "$name" ]; do
+    [ -n "$name" ] || continue
+    read -r url rev patch < <(gtk_target_read "$targets" "$name")
+    meson="$(mktemp)"
+    if ! fetch_gtk_meson "$url" "$rev" "$meson"; then
+      rm -f "$meson"
+      echo "Could not read meson.build for GTK target $name" >&2
+      return 1
+    fi
+    for prefix in glib pango harfbuzz fribidi cairo gdk_pixbuf graphene epoxy; do
+      required="$(meson_req_version "$meson" "$prefix")"
+      [ -n "$required" ] || continue
+      package="$(gtk_req_package "$prefix")"
+      [ -n "$package" ] || continue
+      current="$(awk -v pkg="$package" '$1 == pkg { print $2; exit }' "$out")"
+      required="$(version_max "$current" "$required")"
+      if [ -n "$current" ]; then
+        awk -v pkg="$package" '$1 != pkg { print }' "$out" > "${out}.tmp"
+        mv "${out}.tmp" "$out"
+      fi
+      printf '%s %s\n' "$package" "$required" >> "$out"
+    done
+    rm -f "$meson"
+  done < <(gtk_target_names "$targets")
+}
+
+bump_gtk_requires() {
+  local targets reqs name required
+  targets="${GTK_TARGETS:-$PACKAGES_DIR/gtk/targets}"
+  reqs="$(mktemp)"
+  collect_gtk_requires "$targets" "$reqs"
+  while read -r name required || [ -n "$name" ]; do
+    [ -n "$name" ] || continue
+    bump_package_forward "$name" "$required"
+  done < "$reqs"
+  rm -f "$reqs"
+}
+
 update_all() {
   local wrap
   shopt -s nullglob
   for wrap in "$PACKAGES_DIR"/*/*.wrap "$PACKAGES_DIR"/*/*.wrap.pin; do
     update_wrap "$wrap"
   done
+  bump_gtk_requires
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then
