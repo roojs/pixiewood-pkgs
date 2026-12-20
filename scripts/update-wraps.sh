@@ -607,10 +607,22 @@ bump_wrap_forward() {
 
 bump_package_forward() {
   local name=$1 required=$2 gtk_target=${3:-} wrap pin
-  wrap="$(wrap_for_package "$name" "$gtk_target")" || return 0
-  bump_wrap_forward "$wrap" "$required"
-  if pin="$(pin_for_package "$name" "$gtk_target")"; then
+  # Stable wraps follow the highest GTK requirement, including GTK head.
+  if wrap="$(wrap_for_package "$name")"; then
+    bump_wrap_forward "$wrap" "$required"
+  fi
+  if pin="$(pin_for_package "$name")"; then
     bump_wrap_forward "$pin" "$required"
+  fi
+  if [ -n "$gtk_target" ]; then
+    wrap="$(wrap_for_package "$name" "$gtk_target")" || wrap=""
+    if [ -n "$wrap" ] && [ "$wrap" != "$PACKAGES_DIR/$name/$name.wrap" ]; then
+      bump_wrap_forward "$wrap" "$required"
+    fi
+    pin="$(pin_for_package "$name" "$gtk_target")" || pin=""
+    if [ -n "$pin" ] && [ "$pin" != "$PACKAGES_DIR/gtk/${name}.wrap.pin" ]; then
+      bump_wrap_forward "$pin" "$required"
+    fi
   fi
 }
 

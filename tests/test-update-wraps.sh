@@ -181,7 +181,7 @@ PACKAGES_DIR="$tmp/packages" GTK_TARGETS="$tmp/packages/gtk/targets" GTK_REQUIRE
   bump_gtk_requires
 grep -q '^revision = 1.59.0$' "$gtkpkg/pango.wrap"
 
-# A later GTK target with its own wrap does not move the shared wrap.
+# GTK head requiring a newer library moves the shared stable wrap too.
 sed -i 's/^revision = .*/revision = 1.58.2/' "$gtkpkg/pango.wrap"
 sed -i 's/^revision = .*/revision = 1.58.2/' "$tmp/packages/gtk/pango.wrap.pin"
 mkdir -p "$gtkpkg/overrides" "$tmp/packages/gtk/overrides/GNOME.main" "$tmp/meson"
@@ -211,8 +211,8 @@ pango_minor_req = 59
 EOF
 PACKAGES_DIR="$tmp/packages" GTK_TARGETS="$tmp/packages/gtk/targets" GTK_REQUIRE_MESON_DIR="$tmp/meson" \
   bump_gtk_requires
-grep -q '^revision = 1.58.2$' "$gtkpkg/pango.wrap"
-grep -q '^revision = 1.58.2$' "$tmp/packages/gtk/pango.wrap.pin"
+grep -q '^revision = 1.59.0$' "$gtkpkg/pango.wrap"
+grep -q '^revision = 1.59.0$' "$tmp/packages/gtk/pango.wrap.pin"
 grep -q '^revision = 1.59.0$' "$gtkpkg/overrides/GNOME.main.wrap"
 grep -q '^revision = 1.59.0$' "$tmp/packages/gtk/overrides/GNOME.main/pango.wrap.pin"
 

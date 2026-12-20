@@ -107,6 +107,7 @@ grep -q '<th scope="row">gtk</th><td><a href="https://github.com/roojs/pixiewood
 grep -q 'numbered versions; unstable rows' "$named_out/index.html"
 
 grep -q 'commit-pin-lists.sh' "$ROOT/.github/workflows/stable-release.yml"
+grep -q 'scripts/update-wraps.sh' "$ROOT/.github/workflows/stable-release.yml"
 grep -q 'commit-pin-lists.sh' "$ROOT/.github/workflows/unstable-release.yml"
 grep -q 'pins-page.sh fetch' "$ROOT/.github/workflows/stable-release.yml"
 grep -q 'pins-page.sh stage' "$ROOT/.github/workflows/stable-release.yml"
