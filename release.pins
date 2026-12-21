@@ -31,10 +31,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "nghttp2",
-      "track": "nghttp2-1.71.0.tar.xz",
-      "resolved": "c0f55121d88650e4b9227aec28cebaf664d2417ca60fe70be0f8d38829f52116",
-      "inputs": "9821b4f0ddd70ba41f705355c1af9a1c9faa33856bb77b3ff21b4b0a9d3b223f",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261202/nghttp2-arm-v31-1.71.0.pixie"
+      "track": "nghttp2-1.72.0.tar.xz",
+      "resolved": "19c0d906518f5bdd83d15a682380c5feada51af719ba80060d0d8b770ee7ef6e",
+      "inputs": "9e895428c0e40569c76c71251661c2572e1496b6f27e12a4ba750e8324e0db79",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261221/nghttp2-arm-v31-1.72.0.pixie"
     },
     {
       "abi": "arm64-v8a",
