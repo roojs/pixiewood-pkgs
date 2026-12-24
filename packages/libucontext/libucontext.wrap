@@ -1,0 +1,10 @@
+[wrap-git]
+directory = libucontext
+url = https://github.com/kaniini/libucontext.git
+revision = libucontext-1.5.2
+depth = 1
+# Pixiewood builds wraps as subprojects; upstream skips install in that case.
+diff_files = libucontext/android-subproject.patch,libucontext/android-bits.patch
+
+[provide]
+dependency_names = libucontext

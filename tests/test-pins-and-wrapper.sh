@@ -32,6 +32,7 @@ assert_pinned "$ROOT/packages/gdk-pixbuf/gdk-pixbuf.wrap"
 assert_pinned "$ROOT/packages/libepoxy/libepoxy.wrap"
 assert_pinned "$ROOT/packages/graphene/graphene.wrap"
 assert_pinned "$ROOT/packages/fontconfig/fontconfig.wrap"
+assert_pinned "$ROOT/packages/libucontext/libucontext.wrap"
 
 fontconfig_unstable="$(revision_of "$ROOT/packages/fontconfig/overrides/GNOME.main.wrap")"
 if [ "$fontconfig_unstable" != "main" ]; then

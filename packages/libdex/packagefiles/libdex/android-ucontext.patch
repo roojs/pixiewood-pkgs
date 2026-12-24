@@ -1,0 +1,29 @@
+diff --git a/src/dex-ucontext-private.h b/src/dex-ucontext-private.h
+--- a/src/dex-ucontext-private.h
++++ b/src/dex-ucontext-private.h
+@@ -64,6 +64,13 @@
+ 
+ #if USE_UCONTEXT
+ # include <ucontext.h>
++/* Bionic ships ucontext_t but not getcontext/makecontext/swapcontext. */
++# if defined(__ANDROID__)
++extern int getcontext(ucontext_t *);
++extern int setcontext(const ucontext_t *);
++extern int swapcontext(ucontext_t *, const ucontext_t *);
++extern void makecontext(ucontext_t *, void (*)(void), int, ...);
++# endif
+ #endif
+ 
+ #if defined(__FreeBSD__) && __FreeBSD__ < 5
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -53,7 +53,7 @@
+ 
+ if cc.has_header('ucontext.h')
+   if not cc.has_function('makecontext', prefix : '#include <ucontext.h>')
+-    libucontext_dep = dependency('libucontext', required: false)
++    libucontext_dep = dependency('libucontext', required: host_machine.system() == 'android')
+   else
+     libucontext_dep = disabler()
+   endif

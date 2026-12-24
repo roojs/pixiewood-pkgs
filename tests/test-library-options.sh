@@ -39,6 +39,9 @@ require_block() {
   fi
 }
 
+require_block "$extra" "[libdex:project options]" "introspection = 'disabled'"
+require_block "$extra" "[libdex:project options]" "vapi = false"
+require_block "$extra" "[libdex:project options]" "tests = false"
 require_block "$android" "[libadwaita:project options]" "introspection = 'disabled'"
 require_block "$android" "[libadwaita:project options]" "vapi = false"
 require_block "$android" "[gtksourceview:project options]" "introspection = 'disabled'"

@@ -29,6 +29,8 @@ deps = [
   dependency('sqlite3'),
   dependency('gee-0.8'),
   dependency('json-glib-1.0'),
+  dependency('libucontext'),
+  dependency('libdex-1'),
   dependency('libnghttp2'),
   dependency('libsoup-3.0'),
   dependency('libcrypto'),

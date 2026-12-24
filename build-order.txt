@@ -8,6 +8,8 @@ fontconfig
 glib
 gee
 json-glib
+libucontext
+libdex
 fribidi
 libpng
 pixman

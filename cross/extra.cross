@@ -13,6 +13,17 @@ tests = false
 conformance = false
 installed_tests = false
 
+[libdex:project options]
+docs = false
+examples = false
+vapi = false
+introspection = 'disabled'
+sysprof = false
+tests = false
+liburing = 'disabled'
+pygobject = false
+gdbus = 'disabled'
+
 [libsoup:project options]
 tests = false
 installed_tests = false

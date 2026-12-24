@@ -8,6 +8,8 @@ libadwaita libadwaita-1
 gtksourceview gtksourceview-5
 gee gee-0.8
 json-glib json-glib-1.0
+libucontext libucontext
+libdex libdex-1
 fribidi fribidi
 libpng libpng
 pixman pixman-1

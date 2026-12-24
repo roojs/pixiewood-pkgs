@@ -1,0 +1,82 @@
+diff --git a/meson.build b/meson.build
+--- a/meson.build
++++ b/meson.build
+@@ -95,7 +95,7 @@
+   'ucontext',
+   project_source_files,
+   version: '1',
+-  install : not meson.is_subproject(),
++  install : true,
+   c_args : build_args,
+   pic: true,
+   include_directories : headers,
+@@ -110,7 +110,7 @@
+     'ucontext_posix',
+     project_source_files + ['libucontext_posix.c'],
+     version: '1',
+-    install : not meson.is_subproject(),
++    install : true,
+     c_args : build_args,
+     pic: true,
+     include_directories : headers,
+@@ -125,20 +125,20 @@
+ # Project
+ # =======
+ 
+-if not meson.is_subproject()
+-  # Make this library usable from the system's
+-  # package manager.
+-  install_headers(project_headers, subdir : meson.project_name())
+-
+-  pkg_mod = import('pkgconfig')
+-  pkg_mod.generate(
+-    name : meson.project_name(),
+-    filebase : meson.project_name(),
+-    description : project_description,
+-    subdirs : meson.project_name(),
+-    libraries : libucontext_target,
+-  )
+-endif
++# Make this library usable from the system's
++# package manager. Pixiewood builds every wrap as a subproject, so
++# install and override even then.
++install_headers(project_headers, subdir : meson.project_name())
++
++pkg_mod = import('pkgconfig')
++pkg_mod.generate(
++  name : meson.project_name(),
++  filebase : meson.project_name(),
++  description : project_description,
++  subdirs : meson.project_name(),
++  libraries : libucontext_target,
++)
++meson.override_dependency('libucontext', libucontext_dep)
+ 
+ # ====
+ # Docs
+@@ -148,25 +148,3 @@
+   subdir('doc')
+ endif
+ 
+-# ==========
+-# Unit Tests
+-# ==========
+-
+-test('test_libucontext',
+-  executable(
+-    'test_libucontext',
+-    files('test_libucontext.c'),
+-    dependencies : libucontext_dep,
+-    install : false
+-  )
+-)
+-if build_posix
+-  test('test_libucontext_posix',
+-    executable(
+-      'test_libucontext_posix',
+-      files('test_libucontext_posix.c'),
+-      dependencies : [libucontext_dep, libucontext_posix_dep],
+-      install : false
+-    )
+-  )
+-endif
