@@ -55,7 +55,9 @@ strip_debug_info "$destdir"
 
 ### Current debug output
 
-None yet.
+The previous release build compiled with `-O3` and no `-g`. `--buildtype release` also drops a later `-Ddebug=true`, so the setup now passes `-Dbuildtype=release -Ddebug=true`. That compile line is `-O3 -g`.
+
+`libucontext`, `openssl`, and `libpng` were rebuilt for `arm64-v8a`. Each tarball now contains `debug/lib/arm64-v8a/*.so` with `.debug_info` and `.debug_line`. The runtime copies under `lib/arm64-v8a/` are stripped, and their Build IDs match the debug copies. OpenSSL's runtime `libssl.so` and `libcrypto.so` are the same sizes as the copies already in `out/sysroot-arm64`.
 
 ### Debug code added (remove when complete)
 

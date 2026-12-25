@@ -347,17 +347,36 @@ else
 fi
 # Published packages ship these libraries to apps. A command-line build type
 # also overrides any buildtype in a project's default_options.
+# --buildtype release would drop -Ddebug=true, so the same override is passed
+# as -Dbuildtype. Debug info stays in the unstripped install so it can be
+# copied into the package; the runtime libraries are stripped after that.
 meson setup \
   "${meson_args[@]}" \
-  --buildtype release \
-  --strip \
+  -Dbuildtype=release \
+  -Ddebug=true \
   "$builddir" \
   "$WORK"
 
 ninja -C "$builddir" -j "$JOBS"
 
+# Play symbolicates from unstripped copies. The runtime libraries stay stripped.
+keep_debug_libraries() {
+  local destdir=$1 abi=$2
+  local src="$destdir/lib/$abi" dest="$destdir/debug/lib/$abi"
+  local file rel magic
+  [ -d "$src" ] || return 0
+  while IFS= read -r -d '' file; do
+    magic="$(head -c 4 "$file" | od -An -tx1 | tr -d ' \n')"
+    [ "$magic" = "7f454c46" ] || continue
+    rel="${file#"$src"/}"
+    mkdir -p "$dest/$(dirname "$rel")"
+    cp -a "$file" "$dest/$rel"
+  done < <(find "$src" -type f \( -name '*.so' -o -name '*.so.*' \) -print0)
+}
+
 # Meson strips only the build targets it installs. Static archives and files
 # copied by install scripts keep any debug info their own build added.
+# The copies under debug/ keep that info for Play.
 strip_debug_info() {
   local dir=$1 strip_tool="$prebuilt/bin/llvm-strip" file magic
   if [ ! -x "$strip_tool" ]; then
@@ -367,11 +386,16 @@ strip_debug_info() {
   while IFS= read -r -d '' file; do
     magic="$(head -c 7 "$file" | od -An -tx1 | tr -d ' \n')"
     case "$magic" in
-      7f454c46*|213c617263683e)
+      7f454c46*)
+        # Shared libraries and programs used to be stripped on Meson install.
+        "$strip_tool" "$file"
+        ;;
+      213c617263683e)
+        # Static archives stay linkable. Drop the debug info the new build added.
         "$strip_tool" --strip-debug "$file"
         ;;
     esac
-  done < <(find "$dir" -type f -print0)
+  done < <(find "$dir" -type f ! -path "$dir/debug/*" -print0)
 }
 
 if [ -n "$ONLY" ]; then
@@ -385,6 +409,7 @@ if [ -n "$ONLY" ]; then
     --destdir "$destdir" \
     --abi "$ABI" \
     --cross-cc "$cross_cc"
+  keep_debug_libraries "$destdir" "$ABI"
   strip_debug_info "$destdir"
   tarball="${TARBALL_OUT:-$ROOT/out/${ONLY}-${ABI}.tar.xz}"
   java_args=()

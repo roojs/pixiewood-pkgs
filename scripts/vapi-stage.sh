@@ -93,6 +93,22 @@ stage_libadwaita_vapi() {
   cp -f "$vendored" "$vapi_dir/libadwaita-1.vapi"
 }
 
+stage_libdex_vapi() {
+  local vendored="$ROOT/packages/libdex/vapi/libdex-1.vapi"
+  local vendored_deps="$ROOT/packages/libdex/vapi/libdex-1.deps"
+  if [ ! -f "$vendored" ]; then
+    echo "vendored libdex VAPI missing: $vendored" >&2
+    exit 1
+  fi
+  if [ ! -f "$vendored_deps" ]; then
+    echo "vendored libdex VAPI deps missing: $vendored_deps" >&2
+    exit 1
+  fi
+  mkdir -p "$vapi_dir"
+  cp -f "$vendored" "$vapi_dir/libdex-1.vapi"
+  cp -f "$vendored_deps" "$vapi_dir/libdex-1.deps"
+}
+
 case "$package" in
   gtk)
     if have_vapi 'gtk4.vapi'; then
@@ -111,6 +127,16 @@ case "$package" in
       stage_libadwaita_vapi
     fi
     require_vapi 'libadwaita-1.vapi' 'libadwaita-1.vapi'
+    ;;
+  libdex)
+    if ! have_vapi 'libdex-1.vapi' || [ ! -f "$vapi_dir/libdex-1.deps" ]; then
+      stage_libdex_vapi
+    fi
+    require_vapi 'libdex-1.vapi' 'libdex-1.vapi'
+    if [ ! -f "$vapi_dir/libdex-1.deps" ]; then
+      echo "$package pixie is missing libdex-1.deps under $vapi_dir" >&2
+      exit 1
+    fi
     ;;
   gtksourceview)
     if have_vapi 'gtksourceview-5.vapi'; then
