@@ -150,8 +150,8 @@
       "name": "gtk",
       "track": "main",
       "resolved": "9fae511e7704325280fa6e5a3ad2d48a6bb5ed52",
-      "inputs": "6f0bd0aa6452762ba7307d35535c04d9e5c8a92786d3783143d8a6bc691e513a",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261224/gtk-arm-v31-unstable.pixie"
+      "inputs": "091adf3e4952b47a6712495424f07652011a3ac09781cad51cfbed19ddba73fe",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261225/gtk-arm-v31-unstable.pixie"
     }
   ]
 }
