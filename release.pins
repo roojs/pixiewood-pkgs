@@ -319,10 +319,10 @@
       "abi": "arm64-v8a",
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "freerdp",
-      "track": "freerdp-3.35.0.tar.gz",
-      "resolved": "573106e98d0a5cc74d7321ac0966bc0a73a5e02f2c0acca72a2de30fbe39acb8",
-      "inputs": "e559e3a62e7418609c2b7b0c1b748b6f62680164325affc2dba123f050d42817",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261225/freerdp-arm-v31-3.35.0.pixie"
+      "track": "freerdp-3.35.1.tar.gz",
+      "resolved": "c9d237918f6ddb0823710ecb9e1e4ff3a4ccf6d0125a444dbf4dac7f0f20fbdb",
+      "inputs": "de530f62b000944085004e6762170acce6f12bd944b0848df5e062db70df75f8",
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.261228/freerdp-arm-v31-3.35.1.pixie"
     },
     {
       "abi": "arm64-v8a",
