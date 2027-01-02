@@ -149,9 +149,9 @@
       "repo": "https://gitlab.gnome.org/GNOME/gtk.git",
       "name": "gtk",
       "track": "main",
-      "resolved": "22bba7a8da006093f951db69a88d2ab39239ccb6",
+      "resolved": "4221c1dcfe528f1b3f921baa2cea101753f42826",
       "inputs": "091adf3e4952b47a6712495424f07652011a3ac09781cad51cfbed19ddba73fe",
-      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.270101/gtk-arm-v31-unstable.pixie"
+      "url": "https://github.com/roojs/pixiewood-pkgs/releases/download/1.270102/gtk-arm-v31-unstable.pixie"
     }
   ]
 }
